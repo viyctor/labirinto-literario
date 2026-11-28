@@ -46,8 +46,8 @@ if (!isset($_SESSION['usuario'])) { header('Location: login.php'); exit; }
     </div>
 
     <form method="POST" action="salvar-venda.php" id="formCompra">
-      <input type="hidden" name="cart" id="cartHidden" value="">
-      <input type="hidden" name="forma_pagamento" id="pagHidden" value="Cartão de Crédito">
+      <input type="hidden" name="carrinho_json" id="carrinhoOculto" value="">
+      <input type="hidden" name="forma_pagamento" id="pagamentoOculto" value="Cartão de Crédito">
 
       <div class="confirm-card" style="margin-top:1rem">
         <h3><img src="img/icons/17.png" alt="Pagamento" class="icon-sm"> Forma de Pagamento</h3>
@@ -76,21 +76,21 @@ if (!isset($_SESSION['usuario'])) { header('Location: login.php'); exit; }
     <div class="auth-links" style="margin-top:1rem"><a href="index.php">← Continuar comprando</a></div>
   </div>
   <script>
-    const cart = JSON.parse(sessionStorage.getItem('folio_cart') || '[]');
+    const carrinho = JSON.parse(sessionStorage.getItem('carrinho_labirinto') || '[]');
     const itemsDiv = document.getElementById('confirmItems');
     const totalDiv = document.getElementById('confirmTotal');
     const totalVal = document.getElementById('totalVal');
 
-    if (cart.length === 0) {
+    if (carrinho.length === 0) {
       itemsDiv.innerHTML = '<p style="color:#5a9abf">Nenhum item no carrinho. <a href="index.php">Ver loja</a></p>';
     } else {
       let total = 0;
       let itens = '';
-      for (let i = 0; i < cart.length; i++) {
-        const item = cart[i];
+      for (let i = 0; i < carrinho.length; i++) {
+        const item = carrinho[i];
         const val = parseFloat(item.preco.replace('R$ ','').replace(',','.'));
-        total += val * item.qty;
-        itens += '<div class="confirm-item"><span>' + item.titulo + ' <small style="color:#5a9abf">(' + item.autor + ')</small> × ' + item.qty + '</span><strong>R$ ' + (val * item.qty).toFixed(2).replace('.',',') + '</strong></div>';
+        total += val * item.qtd;
+        itens += '<div class="confirm-item"><span>' + item.titulo + ' <small style="color:#5a9abf">(' + item.autor + ')</small> × ' + item.qtd + '</span><strong>R$ ' + (val * item.qtd).toFixed(2).replace('.',',') + '</strong></div>';
       }
       itemsDiv.innerHTML = itens;
       totalVal.textContent = 'R$ ' + total.toFixed(2).replace('.',',');
@@ -98,15 +98,14 @@ if (!isset($_SESSION['usuario'])) { header('Location: login.php'); exit; }
     }
 
     document.getElementById('formCompra').addEventListener('submit', function(e) {
-      if (cart.length === 0) {
+      if (carrinho.length === 0) {
         e.preventDefault();
         alert('Carrinho vazio!');
         return;
       }
       const pag = document.querySelector('input[name="pag"]:checked').value;
-      document.getElementById('cartHidden').value = JSON.stringify(cart);
-      document.getElementById('pagHidden').value = pag;
-      sessionStorage.removeItem('folio_cart');
+      document.getElementById('carrinhoOculto').value = JSON.stringify(carrinho);
+      document.getElementById('pagamentoOculto').value = pag;
     });
   </script>
 </body>

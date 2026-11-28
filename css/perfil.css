@@ -1,0 +1,337 @@
+.nav-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(125, 232, 255, 0.65);
+  vertical-align: middle;
+}
+
+.profile-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at 15% 0%,
+      rgba(0, 200, 255, 0.09),
+      transparent 45%
+    ),
+    #061326;
+  color: #e8f4ff;
+  font-family: "DM Sans", sans-serif;
+}
+
+.profile-nav-links {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.profile-wrap {
+  max-width: 900px;
+  margin: 3rem auto;
+  padding: 0 1.2rem 4rem;
+}
+
+.profile-card {
+  background: rgba(7, 24, 46, 0.92);
+  border: 1px solid rgba(125, 232, 255, 0.2);
+  border-radius: 24px;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+  padding: clamp(1.4rem, 4vw, 3rem);
+}
+
+.profile-heading {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.profile-kicker {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  color: #7de8ff;
+}
+
+.profile-heading h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: #eaf8ff;
+  margin: 0 0 .5rem;
+}
+
+.profile-heading p {
+  color: #91b5ce;
+  margin: 0;
+}
+
+.profile-photo-section {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 1.4rem;
+  margin-bottom: 2rem;
+  border-radius: 18px;
+  background: rgba(0, 200, 255, 0.055);
+  border: 1px solid rgba(0, 200, 255, 0.16);
+}
+
+.profile-photo-preview {
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #7de8ff;
+  background: #0b2039;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px rgba(0, 200, 255, 0.14);
+}
+
+.profile-photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-photo-preview span {
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  color: #7de8ff;
+}
+
+.photo-copy label {
+  display: block;
+  font-weight: 600;
+  color: #dff7ff;
+  margin-bottom: 0.6rem;
+}
+
+.photo-copy input {
+  max-width: 100%;
+  color: #bdd7e9;
+}
+
+.photo-copy small,
+.profile-fields small {
+  display: block;
+  color: #779bb8;
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.profile-fields .form-group {
+  margin-bottom: 1.2rem;
+}
+
+.profile-fields label {
+  display: block;
+  color: #b8e9fa;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.profile-fields input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #08182b;
+  border: 1px solid rgba(125, 232, 255, 0.23);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  color: #edf8ff;
+  font: inherit;
+  outline: none;
+  transition:
+    border 0.2s,
+    box-shadow 0.2s;
+}
+
+.profile-fields input:focus {
+  border-color: #7de8ff;
+  box-shadow: 0 0 0 3px rgba(125, 232, 255, 0.09);
+}
+
+.profile-fields input:disabled {
+  opacity: 0.65;
+}
+
+.profile-fields .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.profile-cancel {
+  color: #a6c7df;
+  text-decoration: none;
+  padding: 0.8rem 1rem;
+}
+
+.profile-save {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.85rem 1.5rem;
+  background: #7de8ff;
+  color: #031326;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+
+.profile-save:hover {
+  background: #a2f0ff;
+  transform: translateY(-1px);
+}
+
+.profile-message {
+  margin-bottom: 1.4rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(125, 232, 255, 0.3);
+  background: rgba(0, 200, 255, 0.08);
+  color: #b9efff;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .profile-photo-section {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .profile-fields .form-row {
+    grid-template-columns: 1fr;
+  }
+  .profile-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .profile-save {
+    text-align: center;
+  }
+  .profile-cancel {
+    text-align: center;
+  }
+}
+
+.nav-profile-link {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.nav-avatar-placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b2039;
+  color: #7de8ff;
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.nav-profile-name {
+  text-decoration: none;
+}
+
+.profile-icon {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: -10px;
+}
+
+
+.account-danger-zone {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(125, 232, 255, 0.22);
+}
+
+.profile-delete {
+    background: transparent;
+    color: #c5d9e8;
+    border: 1px solid rgba(197, 217, 232, 0.65);
+    border-radius: 999px;
+    padding: 0.7rem 1.3rem;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.profile-delete:hover {
+    background: rgba(125, 232, 255, 0.08);
+    border-color: #7de8ff;
+    color: #7de8ff;
+}
+
+#confirmar-exclusao {
+    margin-top: 1.2rem;
+}
+
+#confirmar-exclusao p {
+    color: #ff9292;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.profile-delete-confirm {
+    background: #b42335;
+    color: #fff;
+    border: 1px solid #b42335;
+    border-radius: 999px;
+    padding: 0.85rem 1.3rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        transform 0.2s,
+        background 0.2s,
+        box-shadow 0.2s;
+}
+
+.profile-delete-confirm:hover {
+    background: #d93648;
+    border-color: #d93648;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(180, 35, 53, 0.25);
+}
+
+.profile-delete-cancel {
+    background: transparent;
+    color: #a6c7df;
+    border: 1px solid rgba(125, 232, 255, 0.25);
+    border-radius: 999px;
+    padding: 0.85rem 1.3rem;
+    font: inherit;
+    cursor: pointer;
+    transition:
+        transform 0.2s,
+        background 0.2s,
+        color 0.2s,
+        border 0.2s;
+}
+
+.profile-delete-cancel:hover {
+    background: rgba(125, 232, 255, 0.08);
+    color: #7de8ff;
+    border-color: #7de8ff;
+    transform: translateY(-2px);
+}
+
+.profile-delete-confirm:active,
+.profile-delete-cancel:active {
+    transform: translateY(0);
+}

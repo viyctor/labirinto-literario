@@ -6,12 +6,12 @@ if (isset($_SESSION['login_erro'])) {
     unset($_SESSION['login_erro']);
 }
 if (isset($_SESSION['usuario'])) {
-    header('Location: confirmar-compra.php');
+    header('Location: index.php');
     exit;
 }
-$next = 'confirmar';
-if (isset($_GET['next'])) {
-    $next = htmlspecialchars($_GET['next']);
+$proximo = 'vitrine';
+if (isset($_GET['proximo'])) {
+    $proximo = htmlspecialchars($_GET['proximo']);
 }
 ?>
 <!DOCTYPE html>
@@ -36,8 +36,7 @@ if (isset($_GET['next'])) {
       <div class="alert alert-error"><?php echo htmlspecialchars($erro) ?></div>
     <?php endif; ?>
     <form method="POST" action="processa-entrar.php">
-      <!-- repassa a intenção para o processador de login -->
-      <input type="hidden" name="next" value="<?php echo $next ?>">
+      <input type="hidden" name="proximo" value="<?php echo $proximo ?>">
       <div class="form-group">
         <label><img src="img/icons/22.png" alt="Usuário" class="icon-xs"> Login</label>
         <input type="text" name="login" required placeholder="Seu usuário" value="<?php if (isset($_POST['login'])) { echo htmlspecialchars($_POST['login']); } ?>">

@@ -1,34 +1,45 @@
 <?php
-extract($_POST);
 session_start();
 include "banco/cons.php";
 require_once "banco/DLL.php";
 
-if(isset($B1)){
-    $consulta = "SELECT a.login, a.senha, u.nome
-                 FROM acesso a
-                 JOIN usuarios u ON u.cpf = a.cpf
-                 WHERE a.login = '$login'";
-    $resultado = banco($server, $user, $password, $db, $consulta);
-    $dados = $resultado->fetch_assoc();
+extract($_POST, EXTR_SKIP);
 
-    if($dados && password_verify($senha, $dados['senha'])){
+if (isset($B1)) {
+    $login = $login ?? '';
+    $senha = $senha ?? '';
+
+    $conn = conectar($server, $user, $password, $db);
+
+    $stmt = $conn->prepare("SELECT a.login, a.senha, u.nome, u.foto
+                            FROM acesso a
+                            JOIN usuarios u ON u.cpf = a.cpf
+                            WHERE a.login = ?");
+    $stmt->bind_param("s", $login);
+    $stmt->execute();
+    $dados = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    $conn->close();
+
+    if ($dados && password_verify($senha, $dados['senha'])) {
+        // Gera um novo id de sessão ao entrar
+        session_regenerate_id(true);
         $_SESSION['usuario']      = $dados['login'];
         $_SESSION['usuario_nome'] = $dados['nome'];
+        $_SESSION['foto'] = $dados['foto'] ?? '';
 
-        $destino = 'confirmar-compra.php';
-        if(isset($next) && $next === 'vitrine'){
-            $destino = 'index.php';
+        $destino = 'index.php';
+        if (isset($proximo) && $proximo === 'confirmar') {
+            $destino = 'confirmar-compra.php';
         }
         header("Location: $destino");
         exit;
-    }else{
+    } else {
         $_SESSION['login_erro'] = 'Login ou senha incorretos.';
         header('Location: erro.php?motivo=login');
         exit;
     }
-}else{
+} else {
     header('Location: login.php');
     exit;
 }
-?>

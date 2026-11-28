@@ -2,6 +2,18 @@
 session_start();
 if (!isset($_SESSION['usuario'])) { header('Location: index.php'); exit; }
 $numero = '---';
+$aviso_email = '';
+if (isset($_SESSION['email_pedido'])) {
+    $info_email = $_SESSION['email_pedido'];
+    unset($_SESSION['email_pedido']);
+    if ($info_email['status'] === 'enviado') {
+        $aviso_email = 'Enviamos os detalhes do pedido para <strong>' . htmlspecialchars($info_email['email']) . '</strong>. Se não chegar, confira a caixa de spam.';
+    } elseif ($info_email['status'] === 'falha') {
+        $aviso_email = 'Seu pedido foi registrado, mas não foi possível enviar o e-mail de confirmação agora. Guarde o número do pedido.';
+    } else {
+        $aviso_email = 'Seu pedido foi registrado. <a href="perfil.php">Cadastre um e-mail no seu perfil</a> para receber as confirmações.';
+    }
+}
 if (isset($_GET['num'])) {
     $numero = htmlspecialchars($_GET['num']);
 }
@@ -32,11 +44,14 @@ if (isset($_GET['num'])) {
       <h1>Compra Confirmada!</h1>
       <p>Obrigado pela sua compra na <strong>Labirinto Literário</strong>, <?php if (isset($_SESSION['usuario_nome'])) { echo htmlspecialchars($_SESSION['usuario_nome']); } else { echo htmlspecialchars($_SESSION['usuario']); } ?>!</p>
       <div class="order-num">Pedido <?php echo $numero ?></div>
-      <p style="margin-top:0.5rem">Você receberá um e-mail com os detalhes do pedido em breve.</p>
+      <?php if ($aviso_email !== ''): ?>
+      <p style="margin-top:0.5rem"><?php echo $aviso_email ?></p>
+      <?php endif; ?>
       <a href="index.php" class="btn-submit" style="display:inline-block;margin-top:1.5rem;text-decoration:none;padding:0.9rem 2rem;border-radius:100px">
         Continuar Comprando
       </a>
     </div>
   </div>
+  <script>sessionStorage.removeItem('carrinho_labirinto');</script>
 </body>
 </html>

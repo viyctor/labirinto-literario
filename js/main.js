@@ -1,4 +1,4 @@
-let cart = JSON.parse(sessionStorage.getItem('folio_cart') || '[]');
+let carrinho = JSON.parse(sessionStorage.getItem('carrinho_labirinto') || '[]');
 let filtroAtual = 'all';
 let LIVROS = [];
 
@@ -17,7 +17,7 @@ function carregarLivrosDoServidor() {
     });
 }
 
-const TEMA_PADRAO = { bg: '#020d1f', accent: '#00c8ff' };
+const TEMA_PADRAO = { fundo: '#020d1f', realce: '#00c8ff' };
 const TEMAS_POR_CATEGORIA = {};
 
 function temaDaCategoria(categoria) {
@@ -28,7 +28,7 @@ function temaDaCategoria(categoria) {
 }
 
 function coresDeTema(tema) {
-  const fundoEscuro = tema.bg.startsWith('#0') || tema.bg === '#1c1917';
+  const fundoEscuro = tema.fundo.startsWith('#0') || tema.fundo === '#1c1917';
   let texto = '#1a1a1a';
   let subtexto = 'rgba(0,0,0,0.5)';
   if (fundoEscuro) {
@@ -77,26 +77,26 @@ function montarCardLivro(livro) {
 
   return `
     <div class="book-card ${classeDestaque}"
-         style="--card-bg:${tema.bg};--card-accent:${tema.accent};--card-text:${cores.texto};--card-sub:${cores.subtexto}"
+         style="--card-bg:${tema.fundo};--card-accent:${tema.realce};--card-text:${cores.texto};--card-sub:${cores.subtexto}"
          data-id="${livro.id}"
          onclick="abrirModalLivro(${livro.id})">
       ${badgeDestaque}
-      <div class="book-cover" style="background:linear-gradient(135deg,${tema.accent}22 0%,${tema.accent}55 100%)">
+      <div class="book-cover" style="background:linear-gradient(135deg,${tema.realce}22 0%,${tema.realce}55 100%)">
         ${capa}
       </div>
       <div class="book-info">
-        <span class="book-cat" style="color:${tema.accent}">${livro.categoria}</span>
+        <span class="book-cat" style="color:${tema.realce}">${livro.categoria}</span>
         <h3 class="book-titulo">${livro.titulo}</h3>
         <p class="book-autor">${livro.autor}</p>
         <div class="book-footer">
           <span class="book-preco">${livro.preco}</span>
           <div class="book-actions">
             <button class="btn-carrinho-card"
-              onclick="event.stopPropagation();handleAdicionarAoCarrinho(${livro.id})">
+              onclick="event.stopPropagation();aoClicarAdicionarAoCarrinho(${livro.id})">
               + Carrinho
             </button>
             <button class="btn-comprar"
-              onclick="event.stopPropagation();handleComprarAgora(${livro.id})">
+              onclick="event.stopPropagation();aoClicarComprarAgora(${livro.id})">
               Comprar
             </button>
           </div>
@@ -147,13 +147,13 @@ function aplicarTemaNoModal(tema, cores) {
 
 function preencherCapaNoModal(livro, tema) {
   const capa = document.getElementById('modalCover');
-  capa.style.background = `linear-gradient(135deg,${tema.accent}33 0%,${tema.accent}88 100%)`;
+  capa.style.background = `linear-gradient(135deg,${tema.realce}33 0%,${tema.realce}88 100%)`;
 
   if (livro.imagem) {
     capa.innerHTML = `<img src="img/capas/${livro.imagem}" alt="${livro.titulo}">`;
   } else {
     capa.innerHTML = `
-      <div class="cover-title" style="color:${tema.accent};font-family:'Playfair Display',serif;font-size:0.85rem;font-weight:700;text-align:center;line-height:1.3;padding:0 0.5rem">
+      <div class="cover-title" style="color:${tema.realce};font-family:'Playfair Display',serif;font-size:0.85rem;font-weight:700;text-align:center;line-height:1.3;padding:0 0.5rem">
         ${livro.titulo}
       </div>`;
   }
@@ -162,14 +162,14 @@ function preencherCapaNoModal(livro, tema) {
 function preencherInfoNoModal(livro, extras, tema) {
   const catEl = document.getElementById('modalCat');
   catEl.textContent = livro.categoria;
-  catEl.style.color = tema.accent;
+  catEl.style.color = tema.realce;
 
   document.getElementById('modalTitulo').textContent  = livro.titulo;
   document.getElementById('modalAutor').textContent   = livro.autor;
 
   const precoEl = document.getElementById('modalPreco');
   precoEl.textContent  = livro.preco;
-  precoEl.style.color  = tema.accent;
+  precoEl.style.color  = tema.realce;
 
   document.getElementById('modalSinopse').textContent   = extras.sinopse    || '';
   document.getElementById('specEditora').textContent    = extras.editora    || '';
@@ -186,17 +186,17 @@ function registrarBotoesDoModal(livro, tema) {
   const btnComprar   = document.getElementById('modalBtnComprar');
   const btnCarrinho  = document.getElementById('modalBtnCarrinho');
 
-  btnComprar.style.background  = tema.accent;
+  btnComprar.style.background  = tema.realce;
   btnComprar.onclick = function() {
     fecharModalLivro();
-    handleComprarAgora(livro.id);
+    aoClicarComprarAgora(livro.id);
   };
 
-  btnCarrinho.style.borderColor = tema.accent;
-  btnCarrinho.style.setProperty('--btn-carrinho-color', tema.accent);
+  btnCarrinho.style.borderColor = tema.realce;
+  btnCarrinho.style.setProperty('--btn-carrinho-color', tema.realce);
   btnCarrinho.onclick = function() {
     fecharModalLivro();
-    handleAdicionarAoCarrinho(livro.id);
+    aoClicarAdicionarAoCarrinho(livro.id);
   };
 }
 
@@ -219,7 +219,7 @@ function abrirModalCardoAzul() {
   peso:      '845 g',
   idade:     '???',
   };
-  const tema = { bg: '#020d1f', accent: '#00c8ff' };
+  const tema = { fundo: '#020d1f', realce: '#00c8ff' };
 
   aplicarTemaNoModal(tema, coresDeTema(tema));
   preencherCapaNoModal(livroCardoAzul, tema);
@@ -227,12 +227,12 @@ function abrirModalCardoAzul() {
 
   document.querySelector('.book-modal-actions').innerHTML = `
     <button class="btn-hero-primary" id="modalBtnReservar"
-      style="background:${tema.accent};color:#020d1f;border:none;padding:0.75rem 1.5rem;border-radius:999px;font-weight:700;cursor:pointer;font-size:1rem;">
+      style="background:${tema.realce};color:#020d1f;border:none;padding:0.75rem 1.5rem;border-radius:999px;font-weight:700;cursor:pointer;font-size:1rem;">
       Reservar - R$ 120,00
     </button>`;
   document.getElementById('modalBtnReservar').onclick = function() {
     fecharModalLivro();
-    handleComprarAgoraComDados('Um Cardo-Azul (Físico)', 'Helaine Araújo', 'R$ 120,00', 'Romance Fantasia');
+    aoClicarComprarAgoraComDados('Um Cardo-Azul (Físico)', 'Helaine Araújo', 'R$ 120,00', 'Romance Fantasia');
   };
 
   document.getElementById('bookModal').classList.add('open');
@@ -255,11 +255,11 @@ document.addEventListener('keydown', function(e) {
   }
 });
 
-function salvarIntencao(tipo, titulo, autor, preco, categoria) {
-  sessionStorage.setItem('intencao', JSON.stringify({ tipo, titulo, autor, preco, categoria }));
+function salvarIntencao(tipo, titulo, autor, preco, categoria, id) {
+  sessionStorage.setItem('intencao', JSON.stringify({ tipo, titulo, autor, preco, categoria, id: id || null }));
 }
 
-function handleComprarAgora(id) {
+function aoClicarComprarAgora(id) {
   let livro = null;
   for (let i = 0; i < LIVROS.length; i++) {
     if (LIVROS[i].id === id) {
@@ -268,21 +268,21 @@ function handleComprarAgora(id) {
     }
   }
   if (livro) {
-    handleComprarAgoraComDados(livro.titulo, livro.autor, livro.preco, livro.categoria);
+    aoClicarComprarAgoraComDados(livro.titulo, livro.autor, livro.preco, livro.categoria, livro.id);
   }
 }
 
-function handleComprarAgoraComDados(titulo, autor, preco, categoria) {
+function aoClicarComprarAgoraComDados(titulo, autor, preco, categoria, id) {
   if (USUARIO_LOGADO) {
-    adicionarAoCarrinhoSilencioso(titulo, autor, preco, categoria);
+    adicionarAoCarrinhoSilencioso(titulo, autor, preco, categoria, id);
     window.location.href = 'confirmar-compra.php';
   } else {
-    salvarIntencao('comprar', titulo, autor, preco, categoria);
-    window.location.href = 'login.php?next=vitrine';
+    salvarIntencao('comprar', titulo, autor, preco, categoria, id);
+    window.location.href = 'login.php?proximo=vitrine';
   }
 }
 
-function handleAdicionarAoCarrinho(id) {
+function aoClicarAdicionarAoCarrinho(id) {
   let livro = null;
   for (let i = 0; i < LIVROS.length; i++) {
     if (LIVROS[i].id === id) {
@@ -293,10 +293,10 @@ function handleAdicionarAoCarrinho(id) {
   if (!livro) return;
 
   if (USUARIO_LOGADO) {
-    adicionarAoCarrinho(livro.titulo, livro.autor, livro.preco, livro.categoria);
+    adicionarAoCarrinho(livro.titulo, livro.autor, livro.preco, livro.categoria, livro.id);
   } else {
-    salvarIntencao('carrinho', livro.titulo, livro.autor, livro.preco, livro.categoria);
-    window.location.href = 'login.php?next=vitrine';
+    salvarIntencao('carrinho', livro.titulo, livro.autor, livro.preco, livro.categoria, livro.id);
+    window.location.href = 'login.php?proximo=vitrine';
   }
 }
 
@@ -311,14 +311,14 @@ function executarIntencaoPendente() {
   if (!intencao || !intencao.titulo) return;
 
   let jaNoCarrinho = null;
-  for (let i = 0; i < cart.length; i++) {
-    if (cart[i].titulo === intencao.titulo) {
-      jaNoCarrinho = cart[i];
+  for (let i = 0; i < carrinho.length; i++) {
+    if (carrinho[i].titulo === intencao.titulo) {
+      jaNoCarrinho = carrinho[i];
       break;
     }
   }
   if (!jaNoCarrinho) {
-    cart.push({ titulo: intencao.titulo, autor: intencao.autor, preco: intencao.preco, categoria: intencao.categoria, qty: 1 });
+    carrinho.push({ id: intencao.id || null, titulo: intencao.titulo, autor: intencao.autor, preco: intencao.preco, categoria: intencao.categoria, qtd: 1 });
     salvarCarrinho();
     atualizarContadorCarrinho();
   }
@@ -383,36 +383,36 @@ function precoParaFloat(preco) {
   return parseFloat(preco.replace('R$ ', '').replace(',', '.'));
 }
 
-function adicionarAoCarrinhoSilencioso(titulo, autor, preco, categoria) {
+function adicionarAoCarrinhoSilencioso(titulo, autor, preco, categoria, id) {
   let itemExistente = null;
-  for (let i = 0; i < cart.length; i++) {
-    if (cart[i].titulo === titulo) {
-      itemExistente = cart[i];
+  for (let i = 0; i < carrinho.length; i++) {
+    if (carrinho[i].titulo === titulo) {
+      itemExistente = carrinho[i];
       break;
     }
   }
   if (itemExistente) {
-    itemExistente.qty++;
+    itemExistente.qtd++;
   } else {
-    cart.push({ titulo, autor, preco, categoria, qty: 1 });
+    carrinho.push({ id: id || null, titulo, autor, preco, categoria, qtd: 1 });
   }
   salvarCarrinho();
   atualizarContadorCarrinho();
 }
 
-function adicionarAoCarrinho(titulo, autor, preco, categoria) {
-  adicionarAoCarrinhoSilencioso(titulo, autor, preco, categoria);
+function adicionarAoCarrinho(titulo, autor, preco, categoria, id) {
+  adicionarAoCarrinhoSilencioso(titulo, autor, preco, categoria, id);
   mostrarToast(`"${titulo}" adicionado ao carrinho!`);
 }
 
 function salvarCarrinho() {
-  sessionStorage.setItem('folio_cart', JSON.stringify(cart));
+  sessionStorage.setItem('carrinho_labirinto', JSON.stringify(carrinho));
 }
 
 function atualizarContadorCarrinho() {
   let total = 0;
-  for (let i = 0; i < cart.length; i++) {
-    total = total + cart[i].qty;
+  for (let i = 0; i < carrinho.length; i++) {
+    total = total + carrinho[i].qtd;
   }
   document.getElementById('cartCount').textContent = total;
 }
@@ -431,7 +431,7 @@ document.getElementById('cartBtn').addEventListener('click', abrirCarrinho);
 function renderizarCarrinho() {
   const container = document.getElementById('cartItems');
 
-  if (cart.length === 0) {
+  if (carrinho.length === 0) {
     container.innerHTML = '<p class="cart-empty">Seu carrinho está vazio.</p>';
     document.getElementById('cartTotal').textContent = 'R$ 0,00';
     return;
@@ -440,10 +440,10 @@ function renderizarCarrinho() {
   let total = 0;
   let html = '';
 
-  for (let indice = 0; indice < cart.length; indice++) {
-    const item = cart[indice];
+  for (let indice = 0; indice < carrinho.length; indice++) {
+    const item = carrinho[indice];
     const valor = precoParaFloat(item.preco);
-    total += valor * item.qty;
+    total += valor * item.qtd;
 
     html += `
       <div class="cart-item">
@@ -453,7 +453,7 @@ function renderizarCarrinho() {
         </div>
         <div class="cart-item-controls">
           <button onclick="alterarQuantidade(${indice}, -1)"><img src="img/icons/15.png" alt="Menos" class="icon-xs"></button>
-          <span>${item.qty}</span>
+          <span>${item.qtd}</span>
           <button onclick="alterarQuantidade(${indice}, 1)"><img src="img/icons/14.png" alt="Mais" class="icon-xs"></button>
         </div>
         <div class="cart-item-price">${item.preco}</div>
@@ -469,27 +469,27 @@ function renderizarCarrinho() {
 }
 
 function alterarQuantidade(indice, delta) {
-  cart[indice].qty += delta;
-  if (cart[indice].qty <= 0) cart.splice(indice, 1);
+  carrinho[indice].qtd += delta;
+  if (carrinho[indice].qtd <= 0) carrinho.splice(indice, 1);
   salvarCarrinho();
   atualizarContadorCarrinho();
   renderizarCarrinho();
 }
 
 function removerItem(indice) {
-  cart.splice(indice, 1);
+  carrinho.splice(indice, 1);
   salvarCarrinho();
   atualizarContadorCarrinho();
   renderizarCarrinho();
 }
 
 function finalizarCompra() {
-  if (cart.length === 0) { mostrarToast('Adicione livros antes de finalizar!'); return; }
+  if (carrinho.length === 0) { mostrarToast('Adicione livros antes de finalizar!'); return; }
   salvarCarrinho();
   if (USUARIO_LOGADO) {
     window.location.href = 'confirmar-compra.php';
   } else {
-    window.location.href = 'login.php?next=vitrine';
+    window.location.href = 'login.php?proximo=vitrine';
   }
 }
 

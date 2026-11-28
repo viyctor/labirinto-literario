@@ -11,6 +11,7 @@ session_start();
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/geral.css">
     <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/perfil.css">
     <link rel="stylesheet" href="css/hero.css">
     <link rel="stylesheet" href="css/catalogo.css">
     <link rel="stylesheet" href="css/modals.css">
@@ -28,7 +29,14 @@ session_start();
     </div>
     <div class="nav-links">
       <?php if(isset($_SESSION['usuario'])): ?>
-        <span class="nav-user">Olá, <?php echo htmlspecialchars($_SESSION['usuario']) ?></span>
+        <a href="perfil.php" class="nav-profile-link" title="Meu perfil">
+          <?php if(!empty($_SESSION['foto']) && file_exists($_SESSION['foto'])): ?>
+            <img src="<?php echo htmlspecialchars($_SESSION['foto']); ?>" alt="Foto de perfil" class="nav-avatar">
+          <?php else: ?>
+            <span class="nav-avatar nav-avatar-placeholder"><?php echo htmlspecialchars(mb_substr($_SESSION['usuario_nome'] ?? $_SESSION['usuario'], 0, 1)); ?></span>
+          <?php endif; ?>
+        </a>
+        <a href="perfil.php" class="nav-user nav-profile-name">Olá, <?php echo htmlspecialchars($_SESSION['usuario_nome'] ?? $_SESSION['usuario']); ?></a>
         <a href="sair.php" class="btn-nav"><img src="img/icons/6.png" alt="Sair" class="icon-sm"> Sair</a>
       <?php else: ?>
         <a href="login.php" class="btn-nav"><img src="img/icons/4.png" alt="Entrar" class="icon-sm"> Entrar</a>
@@ -53,7 +61,7 @@ session_start();
     </div>
     <div class="hero-buy-options">
       <div class="buy-option">
-        <button class="btn-hero-primary" onclick="handleComprarAgoraComDados('Um Cardo-Azul (Físico)','Helaine Araújo','R$ 120,00','Romance Fantasia')">
+        <button class="btn-hero-primary" onclick="aoClicarComprarAgoraComDados('Um Cardo-Azul (Físico)','Helaine Araújo','R$ 120,00','Romance Fantasia')">
           Reservar - R$ 120,00
         </button>
       </div>

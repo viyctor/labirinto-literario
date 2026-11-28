@@ -221,7 +221,9 @@ CREATE TABLE `usuarios` (
   `bairro` varchar(100) NOT NULL,
   `cidade` varchar(100) NOT NULL,
   `estado` char(2) NOT NULL,
-  `cep` varchar(9) NOT NULL
+  `cep` varchar(9) NOT NULL,
+  `email` varchar(150) DEFAULT NULL,
+  `foto` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `vendas` (
@@ -238,9 +240,10 @@ CREATE TABLE `vendas` (
 CREATE TABLE `venda_itens` (
   `id` int(11) NOT NULL,
   `venda_id` int(11) NOT NULL,
+  `livro_id` int(11) DEFAULT NULL,
   `titulo` varchar(200) DEFAULT NULL,
   `autor` varchar(120) DEFAULT NULL,
-  `preco` varchar(20) DEFAULT NULL,
+  `preco` decimal(10,2) DEFAULT NULL,
   `quantidade` int(11) DEFAULT 1,
   `categoria` varchar(50) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -261,7 +264,9 @@ ALTER TABLE `vendas`
   ADD UNIQUE KEY `numero_venda` (`numero_venda`);
 
 ALTER TABLE `venda_itens`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_itens_livro` (`livro_id`),
+  ADD KEY `idx_itens_venda` (`venda_id`);
 
 ALTER TABLE `acesso`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
@@ -277,4 +282,7 @@ ALTER TABLE `vendas`
 
 ALTER TABLE `venda_itens`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+ALTER TABLE `venda_itens`
+  ADD CONSTRAINT `fk_itens_livro` FOREIGN KEY (`livro_id`) REFERENCES `livros` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 COMMIT;
