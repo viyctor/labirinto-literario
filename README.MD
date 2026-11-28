@@ -2,11 +2,14 @@
 ### Livraria virtual de ficção desenvolvida em PHP
 
 **PROJETO ACADÊMICO**
--Instituição: Instituto Federal da Bahia (IFBA) – Campus Eunápolis
--Disciplina: Programação Web II
--Curso: Técnico Integrado em Informática
--Turma: EI-32
--Professor: Marco Paranhos
+
+- Instituição: Instituto Federal da Bahia (IFBA) – Campus Eunápolis.
+- Disciplina: Programação Web II.
+- Curso: Técnico Integrado em Informática.
+- Turma: EI-32.
+- Professor: Marco Paranhos.
+
+---
 
 **INTEGRANTES:**
 - João Victor Santos
