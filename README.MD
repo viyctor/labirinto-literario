@@ -1,6 +1,13 @@
 # LABIRINTO LITERÁRIO
 ### Livraria virtual de ficção desenvolvida em PHP
 
+**PROJETO ACADÊMICO**
+-Instituição: Instituto Federal da Bahia (IFBA) – Campus Eunápolis
+-Disciplina: Programação Web II
+-Curso: Técnico Integrado em Informática
+-Turma: EI-32
+-Professor: Marco Paranhos
+
 **INTEGRANTES:**
 - João Victor Santos
 - Yasmim Santos Jardim
@@ -13,7 +20,7 @@ O Labirinto Literário é uma livraria virtual voltada para a venda de livros de
 
 O objetivo do projeto é criar um site que funcione de forma parecida com uma loja virtual de verdade. Nele, o visitante pode visualizar os livros disponíveis, pesquisar por algum título, adicionar produtos ao carrinho, criar uma conta, fazer login e finalizar uma compra.
 
-O projeto foi desenvolvido como um trabalho acadêmico, com o objetivo de colocar em prática os conteúdos que aprendemos sobre desenvolvimento web, utilizando principalmente PHP e MySQL.
+O projeto foi desenvolvido como trabalho acadêmico da disciplina de Programação Web II, do Curso Técnico Integrado em Informática, turma EI-32, sob orientação do professor Marco Paranhos. O objetivo foi colocar em prática os conteúdos que aprendemos sobre desenvolvimento web, utilizando principalmente JavaScript, PHP e MySQL (Banco de Ddos).
 
 Durante o desenvolvimento, trabalhamos com:
 - Integração entre HTML, CSS, JavaScript e PHP.
