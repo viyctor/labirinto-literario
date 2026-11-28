@@ -12,7 +12,7 @@
 ---
 
 **INTEGRANTES:**
-- João Victor Santos
+- João Victor Santos da Silveira
 - Yasmim Santos Jardim
 
 ---
