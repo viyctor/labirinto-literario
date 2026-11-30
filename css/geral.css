@@ -17,35 +17,35 @@ body {
 }
 
 /* ajustes de cor nos icones */
-.logo-img {
+.logo-imagem {
   width: 56px;
   height: 56px;
   object-fit: contain;
 }
-.icon-xl {
+.icone-gg {
   width: 80px;
   height: 80px;
   object-fit: contain;
 }
-.icon {
+.icone {
   width: 20px;
   height: 20px;
   object-fit: contain;
   vertical-align: middle;
 }
-.icon-sm {
+.icone-p {
   width: 18px;
   height: 18px;
   object-fit: contain;
   vertical-align: middle;
 }
-.icon-xs {
+.icone-pp {
   width: 14px;
   height: 14px;
   object-fit: contain;
   vertical-align: middle;
 }
-.icon-plus-promo {
+.icone-mais-promo {
   width: 48px;
   height: 48px;
   object-fit: contain;
@@ -58,62 +58,62 @@ body {
 }
 
 /* cada icone precisa de um filtro diferente dependendo de onde ele aparece */
-.navbar .icon-sm,
-.navbar .icon-xs,
-.cart-btn .icon-sm,
-.nav-search .icon-sm {
+.barra-navegacao .icone-p,
+.barra-navegacao .icone-pp,
+.botao-carrinho .icone-p,
+.nav-busca .icone-p {
   filter: brightness(0) invert(1);
   opacity: 0.85;
 }
-.btn-nav.btn-primary .icon-sm {
+.botao-nav.botao-primario .icone-p {
   filter: brightness(0);
   opacity: 0.8;
 }
-.hero-badge .icon-sm,
-.hero-meta .icon-xs {
+.banner-selo .icone-p,
+.banner-meta .icone-pp {
   filter: brightness(0) invert(1);
   opacity: 0.85;
 }
-.badge-destaque .icon-xs {
+.selo-destaque .icone-pp {
   filter: brightness(0) invert(1);
 }
-.form-group label .icon-xs {
+.grupo-formulario label .icone-pp {
   opacity: 0.75;
 }
-.modal-header .icon-sm {
+.modal-cabecalho .icone-p {
   filter: brightness(0) invert(1);
   opacity: 0.7;
 }
-.cart-item-controls .icon-xs {
+.item-carrinho-controles .icone-pp {
   filter: brightness(0) invert(1);
   opacity: 0.8;
 }
-.cart-remove .icon-xs {
+.carrinho-remover .icone-pp {
   filter: brightness(0) invert(0.4) sepia(1) saturate(5) hue-rotate(310deg);
   opacity: 0.6;
 }
-.cart-remove:hover .icon-xs {
+.carrinho-remover:hover .icone-pp {
   opacity: 1;
 }
-.confirm-card .icon-sm {
+.card-confirmacao .icone-p {
   filter: brightness(0) invert(0.6) sepia(1) saturate(3) hue-rotate(170deg);
   opacity: 0.9;
 }
-#pagamento label .icon-xs {
+#pagamento label .icone-pp {
   filter: brightness(0) invert(0.6) sepia(1) saturate(3) hue-rotate(170deg);
 }
-.btn-submit .icon-sm {
+.botao-enviar .icone-p {
   filter: brightness(0);
 }
 
 /* alertas */
-.alert {
+.alerta {
   padding: 0.85rem 1rem;
   border-radius: 8px;
   font-size: 0.9rem;
   margin-bottom: 1rem;
 }
-.alert-error {
+.alerta-erro {
   background: #fef2f2;
   color: #b91c1c;
   border-left: 4px solid #ef4444;
@@ -127,3 +127,35 @@ body {
 }
 
 /* Viyctor & Yasmim
+
+/* estrelinhas do fundo */
+.estrelas-camada {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.estrela {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1);   }
+  50%       { opacity: 1;   transform: scale(1.4); }
+}
+
+/* estrelas como fundo da página inteira (perfil) */
+.estrelas-fundo {
+  position: fixed;
+  z-index: 0;
+}
+
+/* quem prefere menos movimento vê as estrelas paradas */
+@media (prefers-reduced-motion: reduce) {
+  .estrela {
+    animation: none;
+    opacity: 0.6;
+  }
+}

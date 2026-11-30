@@ -15,30 +15,30 @@ if (!isset($_SESSION['usuario'])) { header('Location: login.php'); exit; }
   <link rel="stylesheet" href="css/pagamento.css">
   <link rel="stylesheet" href="css/rodape.css">
 </head>
-<body class="auth-page" style="background:#030f22;min-height:100vh;justify-content:flex-start;padding-top:2rem">
-  <nav class="navbar" style="position:fixed;top:0;left:0;right:0">
-    <div class="nav-inner">
-      <a href="index.php" class="logo"><img src="img/icons/1.png" alt="Logo" class="logo-img"><span class="logo-text">Labirinto Literário</span></a>
+<body class="autenticacao-pagina" style="background:#030f22;min-height:100vh;justify-content:flex-start;padding-top:2rem">
+  <nav class="barra-navegacao" style="position:fixed;top:0;left:0;right:0">
+    <div class="nav-interno">
+      <a href="index.php" class="logo"><img src="img/icons/1.png" alt="Logo" class="logo-imagem"><span class="logo-texto">Labirinto Literário</span></a>
       <div style="flex:1"></div>
       <div class="nav-links">
-        <span class="nav-user">Olá, <?php if (isset($_SESSION['usuario_nome'])) { echo htmlspecialchars($_SESSION['usuario_nome']); } else { echo htmlspecialchars($_SESSION['usuario']); } ?></span>
-        <a href="sair.php" class="btn-nav"><img src="img/icons/6.png" alt="Sair" class="icon-sm"> Sair</a>
+        <span class="nav-usuario">Olá, <?php if (isset($_SESSION['usuario_nome'])) { echo htmlspecialchars($_SESSION['usuario_nome']); } else { echo htmlspecialchars($_SESSION['usuario']); } ?></span>
+        <a href="sair.php" class="botao-nav"><img src="img/icons/6.png" alt="Sair" class="icone-p"> Sair</a>
       </div>
     </div>
   </nav>
   <div style="max-width:680px;width:100%;margin:90px auto 3rem;padding:0 1.5rem">
-    <div class="confirm-card">
-      <h3><img src="img/icons/2.png" alt="Carrinho" class="icon-sm"> Resumo do Pedido</h3>
-      <div id="confirmItems" class="confirm-items">
+    <div class="card-confirmacao">
+      <h3><img src="img/icons/2.png" alt="Carrinho" class="icone-p"> Resumo do Pedido</h3>
+      <div id="confirmItems" class="itens-confirmacao">
         <p style="color:#5a9abf;font-size:0.9rem">Carregando itens...</p>
       </div>
-      <div class="confirm-total" id="confirmTotal" style="display:none">
+      <div class="total-confirmacao" id="confirmTotal" style="display:none">
         <span>Total</span>
         <span id="totalVal">R$ 0,00</span>
       </div>
     </div>
-    <div class="confirm-card" style="margin-top:1rem">
-      <h3><img src="img/icons/22.png" alt="Usuário" class="icon-sm"> Dados do Comprador</h3>
+    <div class="card-confirmacao" style="margin-top:1rem">
+      <h3><img src="img/icons/22.png" alt="Usuário" class="icone-p"> Dados do Comprador</h3>
       <p style="font-size:0.95rem;color:#9dd4f0">
         <strong><?php if (isset($_SESSION['usuario_nome'])) { echo htmlspecialchars($_SESSION['usuario_nome']); } else { echo htmlspecialchars($_SESSION['usuario']); } ?></strong><br>
         Usuário: <?php echo htmlspecialchars($_SESSION['usuario']) ?>
@@ -49,31 +49,31 @@ if (!isset($_SESSION['usuario'])) { header('Location: login.php'); exit; }
       <input type="hidden" name="carrinho_json" id="carrinhoOculto" value="">
       <input type="hidden" name="forma_pagamento" id="pagamentoOculto" value="Cartão de Crédito">
 
-      <div class="confirm-card" style="margin-top:1rem">
-        <h3><img src="img/icons/17.png" alt="Pagamento" class="icon-sm"> Forma de Pagamento</h3>
+      <div class="card-confirmacao" style="margin-top:1rem">
+        <h3><img src="img/icons/17.png" alt="Pagamento" class="icone-p"> Forma de Pagamento</h3>
         <div style="display:flex;flex-direction:column;gap:0.5rem" id="pagamento">
           <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;font-size:0.95rem">
-            <input type="radio" name="pag" value="Cartão de Crédito" checked> <img src="img/icons/17.png" alt="Cartão" class="icon-xs"> Cartão de Crédito
+            <input type="radio" name="pag" value="Cartão de Crédito" checked> <img src="img/icons/17.png" alt="Cartão" class="icone-pp"> Cartão de Crédito
           </label>
           <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;font-size:0.95rem">
-            <input type="radio" name="pag" value="Pix"> <img src="img/icons/18.png" alt="Pix" class="icon-xs"> Pix
+            <input type="radio" name="pag" value="Pix"> <img src="img/icons/18.png" alt="Pix" class="icone-pp"> Pix
           </label>
           <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;font-size:0.95rem">
-            <input type="radio" name="pag" value="Boleto"> <img src="img/icons/19.png" alt="Boleto" class="icon-xs"> Boleto Bancário
+            <input type="radio" name="pag" value="Boleto"> <img src="img/icons/19.png" alt="Boleto" class="icone-pp"> Boleto Bancário
           </label>
         </div>
       </div>
 
-      <button type="submit" name="B1" value="Confirmar" class="btn-confirmar-compra">
-        <span class="btn-confirmar-icon">
-          <img src="img/icons/20.png" alt="Confirmar" class="icon-sm">
+      <button type="submit" name="B1" value="Confirmar" class="botao-confirmar-compra">
+        <span class="botao-confirmar-icone">
+          <img src="img/icons/20.png" alt="Confirmar" class="icone-p">
         </span>
-        <span class="btn-confirmar-texto">Confirmar Compra</span>
-        <span class="btn-confirmar-arrow">→</span>
+        <span class="botao-confirmar-texto">Confirmar Compra</span>
+        <span class="botao-confirmar-seta">→</span>
       </button>
     </form>
 
-    <div class="auth-links" style="margin-top:1rem"><a href="index.php">← Continuar comprando</a></div>
+    <div class="autenticacao-links" style="margin-top:1rem"><a href="index.php">← Continuar comprando</a></div>
   </div>
   <script>
     const carrinho = JSON.parse(sessionStorage.getItem('carrinho_labirinto') || '[]');
@@ -90,7 +90,7 @@ if (!isset($_SESSION['usuario'])) { header('Location: login.php'); exit; }
         const item = carrinho[i];
         const val = parseFloat(item.preco.replace('R$ ','').replace(',','.'));
         total += val * item.qtd;
-        itens += '<div class="confirm-item"><span>' + item.titulo + ' <small style="color:#5a9abf">(' + item.autor + ')</small> × ' + item.qtd + '</span><strong>R$ ' + (val * item.qtd).toFixed(2).replace('.',',') + '</strong></div>';
+        itens += '<div class="item-confirmacao"><span>' + item.titulo + ' <small style="color:#5a9abf">(' + item.autor + ')</small> × ' + item.qtd + '</span><strong>R$ ' + (val * item.qtd).toFixed(2).replace('.',',') + '</strong></div>';
       }
       itemsDiv.innerHTML = itens;
       totalVal.textContent = 'R$ ' + total.toFixed(2).replace('.',',');

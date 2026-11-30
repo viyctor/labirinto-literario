@@ -6,8 +6,7 @@ require_once __DIR__ . '/lib/PHPMailer/Exception.php';
 require_once __DIR__ . '/lib/PHPMailer/PHPMailer.php';
 require_once __DIR__ . '/lib/PHPMailer/SMTP.php';
 
-// Lê usuário e senha do SMTP de um arquivo FORA do htdocs (como no manual do professor).
-// Formato do arquivo: veja smtp.exemplo.php.
+// Lê usuário e senha do SMTP de um arquivo FORA do htdocs
 function carregarConfigEmail() {
     $candidatos = ['C:/xampp/config/smtp.php', __DIR__ . '/../config/smtp.php'];
     foreach ($candidatos as $arquivo) {

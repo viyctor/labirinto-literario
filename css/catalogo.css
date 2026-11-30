@@ -1,5 +1,5 @@
 /* barra de categorias */
-.categories-bar {
+.barra-categorias {
   background: #030f22;
   border-bottom: 2px solid rgba(0, 200, 255, 0.12);
   padding: 1.5rem 0;
@@ -7,7 +7,7 @@
   top: 68px;
   z-index: 90;
 }
-.section-title {
+.titulo-secao {
   font-family: 'Playfair Display', serif;
   font-size: 1rem;
   font-weight: 700;
@@ -16,12 +16,12 @@
   letter-spacing: 0.08em;
   margin-bottom: 0.75rem;
 }
-.cat-pills {
+.categoria-botoes {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
 }
-.cat-pill {
+.categoria-botao {
   background: transparent;
   border: 1.5px solid rgba(0, 200, 255, 0.2);
   color: #9dd4f0;
@@ -34,12 +34,12 @@
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   white-space: nowrap;
 }
-.cat-pill:hover {
+.categoria-botao:hover {
   border-color: #7de8ff;
   color: #7de8ff;
   background: rgba(0, 200, 255, 0.08);
 }
-.cat-pill.active {
+.categoria-botao.ativo {
   background: #7de8ff;
   color: #020d1f;
   border-color: #7de8ff;
@@ -47,10 +47,10 @@
 }
 
 /* grid principal de livros */
-.products-section {
+.produtos-secao {
   padding: 3rem 0 5rem;
 }
-.products-header {
+.produtos-cabecalho {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -58,22 +58,22 @@
   flex-wrap: wrap;
   gap: 0.5rem;
 }
-.products-header h2 {
+.produtos-cabecalho h2 {
   font-family: 'Playfair Display', serif;
   font-size: 1.75rem;
   font-weight: 800;
   color: #e8f4ff;
 }
-.products-header p {
+.produtos-cabecalho p {
   color: #5a9abf;
   font-size: 0.9rem;
 }
-.products-grid {
+.produtos-grade {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 1.25rem;
 }
-.empty-state {
+.estado-vazio {
   grid-column: 1 / -1;
   text-align: center;
   padding: 4rem;
@@ -82,8 +82,8 @@
 }
 
 /* card individual */
-.book-card {
-  background: var(--card-bg, #fff);
+.card-livro {
+  background: var(--card-fundo, #fff);
   border-radius: 14px;
   overflow: hidden;
   transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.22s cubic-bezier(0.4, 0, 0.2, 1);
@@ -93,19 +93,19 @@
   flex-direction: column;
   cursor: pointer;
 }
-.book-card:hover {
+.card-livro:hover {
   transform: translateY(-5px);
   box-shadow: 0 12px 48px rgba(0, 200, 255, 0.18);
 }
-.book-card.destaque {
-  border-color: var(--card-accent, #00c8ff);
-  box-shadow: 0 0 0 1.5px var(--card-accent, #00c8ff);
+.card-livro.destaque {
+  border-color: var(--card-realce, #00c8ff);
+  box-shadow: 0 0 0 1.5px var(--card-realce, #00c8ff);
 }
-.badge-destaque {
+.selo-destaque {
   position: absolute;
   top: 10px;
   right: 10px;
-  background: var(--card-accent, #00c8ff);
+  background: var(--card-realce, #00c8ff);
   color: #fff;
   font-size: 0.65rem;
   font-weight: 700;
@@ -115,11 +115,11 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-.cover-title {
+.titulo-capa {
   font-family: 'Playfair Display', serif;
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--card-accent, #00c8ff);
+  color: var(--card-realce, #00c8ff);
   text-align: center;
   line-height: 1.3;
   max-width: 100%;
@@ -128,36 +128,36 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
-.book-info {
+.livro-info {
   padding: 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
   flex: 1;
 }
-.book-cat {
+.livro-categoria {
   font-size: 0.68rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.07em;
 }
-.book-titulo {
+.livro-titulo {
   font-family: 'Playfair Display', serif;
   font-size: 0.92rem;
   font-weight: 700;
-  color: var(--card-text, #e8f4ff);
+  color: var(--card-texto, #e8f4ff);
   line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.book-autor {
+.livro-autor {
   font-size: 0.78rem;
-  color: var(--card-sub, #5a9abf);
+  color: var(--card-subtitulo, #5a9abf);
   font-style: italic;
 }
-.book-footer {
+.livro-rodape {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -166,21 +166,21 @@
   padding-top: 0.75rem;
   border-top: 1px solid rgba(0, 0, 0, 0.07);
 }
-.book-preco {
+.livro-preco {
   font-size: 1rem;
   font-weight: 700;
-  color: var(--card-accent, #00c8ff);
+  color: var(--card-realce, #00c8ff);
   white-space: nowrap;
   flex-shrink: 0;
 }
-.book-actions {
+.livro-acoes {
   display: flex;
   gap: 0.25rem;
   align-items: center;
   flex-shrink: 0;
 }
-.btn-comprar {
-  background: var(--card-accent, #00c8ff);
+.botao-comprar {
+  background: var(--card-realce, #00c8ff);
   color: #fff;
   border: none;
   padding: 0.28rem 0.55rem;
@@ -192,14 +192,14 @@
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   white-space: nowrap;
 }
-.btn-comprar:hover {
+.botao-comprar:hover {
   filter: brightness(1.15);
   transform: scale(1.04);
 }
-.btn-carrinho-card {
+.botao-carrinho-card {
   background: transparent;
-  color: var(--card-accent, #00c8ff);
-  border: 1.5px solid var(--card-accent, #00c8ff);
+  color: var(--card-realce, #00c8ff);
+  border: 1.5px solid var(--card-realce, #00c8ff);
   padding: 0.28rem 0.5rem;
   border-radius: 100px;
   font-family: 'DM Sans', sans-serif;
@@ -213,7 +213,7 @@
   position: relative;
   overflow: hidden;
 }
-.btn-carrinho-card::after {
+.botao-carrinho-card::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -224,24 +224,24 @@
   transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   pointer-events: none;
 }
-.btn-carrinho-card:hover {
-  background: var(--card-accent, #00c8ff);
+.botao-carrinho-card:hover {
+  background: var(--card-realce, #00c8ff);
   color: #020d1f;
   transform: scale(1.08) translateY(-1px);
   box-shadow: 0 4px 18px rgba(0, 200, 255, 0.45), 0 0 8px rgba(0, 200, 255, 0.25);
 }
-.btn-carrinho-card:hover::after {
+.botao-carrinho-card:hover::after {
   opacity: 1;
   transform: scale(1.6);
 }
-.btn-carrinho-card:active {
+.botao-carrinho-card:active {
   transform: scale(0.97) translateY(0);
   box-shadow: 0 2px 8px rgba(0, 200, 255, 0.3);
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 @media (max-width: 768px) {
-  .products-grid {
+  .produtos-grade {
     grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
   }
 }

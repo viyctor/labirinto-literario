@@ -13,7 +13,7 @@ function carregarLivrosDoServidor() {
     })
     .catch(function() {
       document.getElementById('productsGrid').innerHTML =
-        '<div class="empty-state">Erro ao carregar livros do servidor.</div>';
+        '<div class="estado-vazio">Erro ao carregar livros do servidor.</div>';
     });
 }
 
@@ -49,7 +49,7 @@ function renderizarLivros(lista) {
   contador.textContent = `${lista.length} livro${plural} encontrado${plural}`;
 
   if (lista.length === 0) {
-    grid.innerHTML = `<div class="empty-state">Nenhum livro encontrado.</div>`;
+    grid.innerHTML = `<div class="estado-vazio">Nenhum livro encontrado.</div>`;
     return;
   }
 
@@ -63,7 +63,7 @@ function renderizarLivros(lista) {
 function montarCardLivro(livro) {
   const tema  = temaDaCategoria(livro.categoria);
   const cores = coresDeTema(tema);
-  let capa = `<div class="cover-title">${livro.titulo}</div>`;
+  let capa = `<div class="titulo-capa">${livro.titulo}</div>`;
   if (livro.imagem) {
     capa = `<img src="img/capas/${livro.imagem}" alt="${livro.titulo}" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">`;
   }
@@ -72,30 +72,30 @@ function montarCardLivro(livro) {
   let badgeDestaque = '';
   if (livro.destaque) {
     classeDestaque = 'destaque';
-    badgeDestaque = '<div class="badge-destaque"><img src="img/icons/12.png" alt="Destaque" class="icon-xs"> Destaque</div>';
+    badgeDestaque = '<div class="selo-destaque"><img src="img/icons/12.png" alt="Destaque" class="icone-pp"> Destaque</div>';
   }
 
   return `
-    <div class="book-card ${classeDestaque}"
-         style="--card-bg:${tema.fundo};--card-accent:${tema.realce};--card-text:${cores.texto};--card-sub:${cores.subtexto}"
+    <div class="card-livro ${classeDestaque}"
+         style="--card-fundo:${tema.fundo};--card-realce:${tema.realce};--card-texto:${cores.texto};--card-subtitulo:${cores.subtexto}"
          data-id="${livro.id}"
          onclick="abrirModalLivro(${livro.id})">
       ${badgeDestaque}
-      <div class="book-cover" style="background:linear-gradient(135deg,${tema.realce}22 0%,${tema.realce}55 100%)">
+      <div class="livro-capa" style="background:linear-gradient(135deg,${tema.realce}22 0%,${tema.realce}55 100%)">
         ${capa}
       </div>
-      <div class="book-info">
-        <span class="book-cat" style="color:${tema.realce}">${livro.categoria}</span>
-        <h3 class="book-titulo">${livro.titulo}</h3>
-        <p class="book-autor">${livro.autor}</p>
-        <div class="book-footer">
-          <span class="book-preco">${livro.preco}</span>
-          <div class="book-actions">
-            <button class="btn-carrinho-card"
+      <div class="livro-info">
+        <span class="livro-categoria" style="color:${tema.realce}">${livro.categoria}</span>
+        <h3 class="livro-titulo">${livro.titulo}</h3>
+        <p class="livro-autor">${livro.autor}</p>
+        <div class="livro-rodape">
+          <span class="livro-preco">${livro.preco}</span>
+          <div class="livro-acoes">
+            <button class="botao-carrinho-card"
               onclick="event.stopPropagation();aoClicarAdicionarAoCarrinho(${livro.id})">
               + Carrinho
             </button>
-            <button class="btn-comprar"
+            <button class="botao-comprar"
               onclick="event.stopPropagation();aoClicarComprarAgora(${livro.id})">
               Comprar
             </button>
@@ -124,25 +124,25 @@ function abrirModalLivro(id) {
   preencherInfoNoModal(livro, extras, tema);
   registrarBotoesDoModal(livro, tema);
 
-  document.getElementById('bookModal').classList.add('open');
+  document.getElementById('bookModal').classList.add('aberto');
   document.body.style.overflow = 'hidden';
 }
 
 function aplicarTemaNoModal(tema, cores) {
-  const acoes = document.querySelector('.book-modal-actions');
+  const acoes = document.querySelector('.modal-livro-acoes');
   acoes.innerHTML = `
-    <button class="btn-modal-comprar" id="modalBtnComprar">Comprar Agora</button>
-    <button class="btn-modal-carrinho" id="modalBtnCarrinho">+ Carrinho</button>`;
+    <button class="botao-modal-comprar" id="modalBtnComprar">Comprar Agora</button>
+    <button class="botao-modal-carrinho" id="modalBtnCarrinho">+ Carrinho</button>`;
 
-  document.querySelector('.book-modal-specs-grid').innerHTML = `
-    <div class="spec-item"><span class="spec-label">Editora</span><span class="spec-value" id="specEditora"></span></div>
-    <div class="spec-item"><span class="spec-label">Autor</span><span class="spec-value" id="specAutor"></span></div>
-    <div class="spec-item"><span class="spec-label">Publicação</span><span class="spec-value" id="specPublicacao"></span></div>
-    <div class="spec-item"><span class="spec-label">Edição</span><span class="spec-value" id="specEdicao"></span></div>
-    <div class="spec-item"><span class="spec-label">Idioma</span><span class="spec-value" id="specIdioma"></span></div>
-    <div class="spec-item"><span class="spec-label">Número de Páginas</span><span class="spec-value" id="specPaginas"></span></div>
-    <div class="spec-item"><span class="spec-label">Peso</span><span class="spec-value" id="specPeso"></span></div>
-    <div class="spec-item"><span class="spec-label">Idade</span><span class="spec-value" id="specIdade"></span></div>`;
+  document.querySelector('.modal-livro-ficha-grade').innerHTML = `
+    <div class="ficha-item"><span class="ficha-rotulo">Editora</span><span class="ficha-valor" id="specEditora"></span></div>
+    <div class="ficha-item"><span class="ficha-rotulo">Autor</span><span class="ficha-valor" id="specAutor"></span></div>
+    <div class="ficha-item"><span class="ficha-rotulo">Publicação</span><span class="ficha-valor" id="specPublicacao"></span></div>
+    <div class="ficha-item"><span class="ficha-rotulo">Edição</span><span class="ficha-valor" id="specEdicao"></span></div>
+    <div class="ficha-item"><span class="ficha-rotulo">Idioma</span><span class="ficha-valor" id="specIdioma"></span></div>
+    <div class="ficha-item"><span class="ficha-rotulo">Número de Páginas</span><span class="ficha-valor" id="specPaginas"></span></div>
+    <div class="ficha-item"><span class="ficha-rotulo">Peso</span><span class="ficha-valor" id="specPeso"></span></div>
+    <div class="ficha-item"><span class="ficha-rotulo">Idade</span><span class="ficha-valor" id="specIdade"></span></div>`;
 }
 
 function preencherCapaNoModal(livro, tema) {
@@ -153,7 +153,7 @@ function preencherCapaNoModal(livro, tema) {
     capa.innerHTML = `<img src="img/capas/${livro.imagem}" alt="${livro.titulo}">`;
   } else {
     capa.innerHTML = `
-      <div class="cover-title" style="color:${tema.realce};font-family:'Playfair Display',serif;font-size:0.85rem;font-weight:700;text-align:center;line-height:1.3;padding:0 0.5rem">
+      <div class="titulo-capa" style="color:${tema.realce};font-family:'Playfair Display',serif;font-size:0.85rem;font-weight:700;text-align:center;line-height:1.3;padding:0 0.5rem">
         ${livro.titulo}
       </div>`;
   }
@@ -193,7 +193,7 @@ function registrarBotoesDoModal(livro, tema) {
   };
 
   btnCarrinho.style.borderColor = tema.realce;
-  btnCarrinho.style.setProperty('--btn-carrinho-color', tema.realce);
+  btnCarrinho.style.setProperty('--botao-carrinho-cor', tema.realce);
   btnCarrinho.onclick = function() {
     fecharModalLivro();
     aoClicarAdicionarAoCarrinho(livro.id);
@@ -225,8 +225,8 @@ function abrirModalCardoAzul() {
   preencherCapaNoModal(livroCardoAzul, tema);
   preencherInfoNoModal(livroCardoAzul, extras, tema);
 
-  document.querySelector('.book-modal-actions').innerHTML = `
-    <button class="btn-hero-primary" id="modalBtnReservar"
+  document.querySelector('.modal-livro-acoes').innerHTML = `
+    <button class="botao-banner-primario" id="modalBtnReservar"
       style="background:${tema.realce};color:#020d1f;border:none;padding:0.75rem 1.5rem;border-radius:999px;font-weight:700;cursor:pointer;font-size:1rem;">
       Reservar - R$ 120,00
     </button>`;
@@ -235,12 +235,12 @@ function abrirModalCardoAzul() {
     aoClicarComprarAgoraComDados('Um Cardo-Azul (Físico)', 'Helaine Araújo', 'R$ 120,00', 'Romance Fantasia');
   };
 
-  document.getElementById('bookModal').classList.add('open');
+  document.getElementById('bookModal').classList.add('aberto');
   document.body.style.overflow = 'hidden';
 }
 
 function fecharModalLivro() {
-  document.getElementById('bookModal').classList.remove('open');
+  document.getElementById('bookModal').classList.remove('aberto');
   document.body.style.overflow = '';
 }
 
@@ -333,11 +333,11 @@ function executarIntencaoPendente() {
 function filtrarCategoria(categoria) {
   filtroAtual = categoria;
 
-  const botoes = document.querySelectorAll('.cat-pill');
+  const botoes = document.querySelectorAll('.categoria-botao');
   for (let i = 0; i < botoes.length; i++) {
-    botoes[i].classList.remove('active');
+    botoes[i].classList.remove('ativo');
   }
-  event.target.classList.add('active');
+  event.target.classList.add('ativo');
 
   let lista = [];
   if (categoria === 'all') {
@@ -418,12 +418,12 @@ function atualizarContadorCarrinho() {
 }
 
 function abrirCarrinho() {
-  document.getElementById('cartModal').classList.add('open');
+  document.getElementById('cartModal').classList.add('aberto');
   renderizarCarrinho();
 }
 
 function fecharCarrinho() {
-  document.getElementById('cartModal').classList.remove('open');
+  document.getElementById('cartModal').classList.remove('aberto');
 }
 
 document.getElementById('cartBtn').addEventListener('click', abrirCarrinho);
@@ -432,7 +432,7 @@ function renderizarCarrinho() {
   const container = document.getElementById('cartItems');
 
   if (carrinho.length === 0) {
-    container.innerHTML = '<p class="cart-empty">Seu carrinho está vazio.</p>';
+    container.innerHTML = '<p class="carrinho-vazio">Seu carrinho está vazio.</p>';
     document.getElementById('cartTotal').textContent = 'R$ 0,00';
     return;
   }
@@ -446,19 +446,19 @@ function renderizarCarrinho() {
     total += valor * item.qtd;
 
     html += `
-      <div class="cart-item">
-        <div class="cart-item-info">
+      <div class="item-carrinho">
+        <div class="item-carrinho-info">
           <strong>${item.titulo}</strong>
           <small>${item.autor}</small>
         </div>
-        <div class="cart-item-controls">
-          <button onclick="alterarQuantidade(${indice}, -1)"><img src="img/icons/15.png" alt="Menos" class="icon-xs"></button>
+        <div class="item-carrinho-controles">
+          <button onclick="alterarQuantidade(${indice}, -1)"><img src="img/icons/15.png" alt="Menos" class="icone-pp"></button>
           <span>${item.qtd}</span>
-          <button onclick="alterarQuantidade(${indice}, 1)"><img src="img/icons/14.png" alt="Mais" class="icon-xs"></button>
+          <button onclick="alterarQuantidade(${indice}, 1)"><img src="img/icons/14.png" alt="Mais" class="icone-pp"></button>
         </div>
-        <div class="cart-item-price">${item.preco}</div>
-        <button class="cart-remove" onclick="removerItem(${indice})">
-          <img src="img/icons/13.png" alt="Remover" class="icon-xs">
+        <div class="item-carrinho-preco">${item.preco}</div>
+        <button class="carrinho-remover" onclick="removerItem(${indice})">
+          <img src="img/icons/13.png" alt="Remover" class="icone-pp">
         </button>
       </div>`;
   }
@@ -499,14 +499,14 @@ function rolarPara(id) {
 
 function mostrarToast(mensagem) {
   const toast = document.createElement('div');
-  toast.className  = 'toast';
+  toast.className  = 'aviso';
   toast.textContent = mensagem;
   document.body.appendChild(toast);
   setTimeout(function() {
-    toast.classList.add('show');
+    toast.classList.add('visivel');
   }, 10);
   setTimeout(function() {
-    toast.classList.remove('show');
+    toast.classList.remove('visivel');
     setTimeout(function() {
       toast.remove();
     }, 300);

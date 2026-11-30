@@ -1,5 +1,5 @@
 /* modal do carrinho */
-.modal-overlay {
+.modal-fundo {
   position: fixed;
   inset: 0;
   background: rgba(1, 8, 18, 0.85);
@@ -10,10 +10,10 @@
   justify-content: center;
   padding: 1rem;
 }
-.modal-overlay.open {
+.modal-fundo.aberto {
   display: flex;
 }
-.modal-box {
+.modal-caixa {
   background: #04142e;
   border-radius: 14px;
   width: 100%;
@@ -24,19 +24,19 @@
   overflow: hidden;
   box-shadow: 0 12px 48px rgba(0, 200, 255, 0.18);
 }
-.modal-header {
+.modal-cabecalho {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 1.25rem 1.5rem;
   border-bottom: 1.5px solid rgba(0, 200, 255, 0.12);
 }
-.modal-header h3 {
+.modal-cabecalho h3 {
   font-family: 'Playfair Display', serif;
   font-size: 1.2rem;
   color: #e8f4ff;
 }
-.modal-header button {
+.modal-cabecalho button {
   background: rgba(0, 200, 255, 0.1);
   border: none;
   width: 32px;
@@ -47,10 +47,10 @@
   color: #7de8ff;
   transition: background 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.modal-header button:hover {
+.modal-cabecalho button:hover {
   background: rgba(0, 200, 255, 0.2);
 }
-.modal-body {
+.modal-corpo {
   flex: 1;
   overflow-y: auto;
   padding: 1rem 1.5rem;
@@ -58,7 +58,7 @@
   flex-direction: column;
   gap: 0.75rem;
 }
-.cart-item {
+.item-carrinho {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -66,25 +66,25 @@
   background: rgba(0, 200, 255, 0.06);
   border-radius: 8px;
 }
-.cart-item-info {
+.item-carrinho-info {
   flex: 1;
 }
-.cart-item-info strong {
+.item-carrinho-info strong {
   display: block;
   font-size: 0.9rem;
   color: #e8f4ff;
 }
-.cart-item-info small {
+.item-carrinho-info small {
   font-size: 0.78rem;
   color: #5a9abf;
   font-style: italic;
 }
-.cart-item-controls {
+.item-carrinho-controles {
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
-.cart-item-controls button {
+.item-carrinho-controles button {
   width: 26px;
   height: 26px;
   border-radius: 50%;
@@ -95,22 +95,22 @@
   line-height: 1;
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.cart-item-controls button:hover {
+.item-carrinho-controles button:hover {
   background: #00c8ff;
   color: #fff;
   border-color: #00c8ff;
 }
-.cart-item-controls span {
+.item-carrinho-controles span {
   font-weight: 600;
   min-width: 20px;
   text-align: center;
 }
-.cart-item-price {
+.item-carrinho-preco {
   font-weight: 700;
   color: #00c8ff;
   font-size: 0.9rem;
 }
-.cart-remove {
+.carrinho-remover {
   background: none;
   border: none;
   cursor: pointer;
@@ -118,15 +118,15 @@
   opacity: 0.5;
   transition: opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.cart-remove:hover {
+.carrinho-remover:hover {
   opacity: 1;
 }
-.cart-empty {
+.carrinho-vazio {
   text-align: center;
   color: #5a9abf;
   padding: 2rem;
 }
-.modal-footer {
+.modal-rodape {
   padding: 1rem 1.5rem;
   border-top: 1.5px solid rgba(0, 200, 255, 0.12);
   display: flex;
@@ -134,15 +134,15 @@
   justify-content: space-between;
   gap: 1rem;
 }
-.cart-total {
+.carrinho-total {
   font-size: 1rem;
   color: #9dd4f0;
 }
-.cart-total strong {
+.carrinho-total strong {
   color: #00c8ff;
   font-size: 1.15rem;
 }
-.btn-checkout {
+.botao-finalizar {
   background: #7de8ff;
   color: #020d1f;
   border: none;
@@ -154,13 +154,13 @@
   cursor: pointer;
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.btn-checkout:hover {
+.botao-finalizar:hover {
   background: #010812;
   transform: translateY(-1px);
 }
 
 /* modal de detalhes */
-.book-modal-overlay {
+.modal-livro-fundo {
   position: fixed;
   inset: 0;
   background: rgba(1, 8, 18, 0.88);
@@ -171,10 +171,10 @@
   justify-content: center;
   padding: 1rem;
 }
-.book-modal-overlay.open {
+.modal-livro-fundo.aberto {
   display: flex;
 }
-.book-modal-box {
+.modal-livro-caixa {
   background: #030f22;
   border-radius: 20px;
   width: 100%;
@@ -190,7 +190,7 @@
   from { transform: scale(0.92); opacity: 0; }
   to   { transform: scale(1);    opacity: 1; }
 }
-.book-modal-close {
+.modal-livro-fechar {
   position: absolute;
   top: 1rem;
   right: 1rem;
@@ -207,17 +207,17 @@
   transition: background 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 2;
 }
-.book-modal-close:hover {
+.modal-livro-fechar:hover {
   background: rgba(0, 0, 0, 0.16);
 }
-.book-modal-top {
+.modal-livro-topo {
   display: flex;
   gap: 2rem;
   padding: 2rem;
   position: relative;
   border-bottom: 2px solid rgba(0, 200, 255, 0.12);
 }
-.book-modal-cover {
+.modal-livro-capa {
   flex-shrink: 0;
   width: 160px;
   height: 230px;
@@ -232,57 +232,57 @@
   padding: 1rem;
   text-align: center;
 }
-.book-modal-cover img {
+.modal-livro-capa img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 10px;
 }
-.book-modal-cover .cover-title {
+.modal-livro-capa .titulo-capa {
   font-family: 'Playfair Display', serif;
   font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.3;
 }
-.book-modal-info {
+.modal-livro-info {
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   padding-right: 2.5rem;
 }
-.book-modal-cat {
+.modal-livro-categoria {
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-.book-modal-titulo {
+.modal-livro-titulo {
   font-family: 'Playfair Display', serif;
   font-size: 1.6rem;
   font-weight: 900;
   color: #e8f4ff;
   line-height: 1.2;
 }
-.book-modal-autor {
+.modal-livro-autor {
   font-size: 1rem;
   color: #5a9abf;
   font-style: italic;
 }
-.book-modal-preco {
+.modal-livro-preco {
   font-size: 1.75rem;
   font-weight: 800;
   color: #00c8ff;
   margin-top: 0.25rem;
   text-shadow: 0 0 12px currentColor;
 }
-.book-modal-actions {
+.modal-livro-acoes {
   display: flex;
   gap: 0.75rem;
   margin-top: 0.5rem;
   flex-wrap: wrap;
 }
-.btn-modal-comprar {
+.botao-modal-comprar {
   background: #7de8ff;
   color: #020d1f;
   border: none;
@@ -294,15 +294,15 @@
   cursor: pointer;
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.btn-modal-comprar:hover {
+.botao-modal-comprar:hover {
   filter: brightness(0.9);
   color: #020d1f;
   transform: translateY(-1px);
 }
-.btn-modal-carrinho {
+.botao-modal-carrinho {
   background: transparent;
-  color: var(--btn-carrinho-color, #00c8ff);
-  border: 2px solid var(--btn-carrinho-color, #00c8ff);
+  color: var(--botao-carrinho-cor, #00c8ff);
+  border: 2px solid var(--botao-carrinho-cor, #00c8ff);
   padding: 0.75rem 1.5rem;
   border-radius: 100px;
   font-family: 'DM Sans', sans-serif;
@@ -316,25 +316,25 @@
   position: relative;
   overflow: hidden;
 }
-.btn-modal-carrinho:hover {
+.botao-modal-carrinho:hover {
   background: #00c8ff;
   color: #020d1f;
   transform: scale(1.04) translateY(-1px);
   box-shadow: 0 4px 20px rgba(0, 200, 255, 0.4), 0 0 10px rgba(0, 200, 255, 0.2);
 }
-.btn-modal-carrinho:active {
+.botao-modal-carrinho:active {
   transform: scale(0.97) translateY(0);
   box-shadow: 0 2px 8px rgba(0, 200, 255, 0.3);
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
-.book-modal-body {
+.modal-livro-corpo {
   padding: 1.75rem 2rem;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
-.book-modal-sinopse h4,
-.book-modal-specs h4 {
+.modal-livro-sinopse h4,
+.modal-livro-ficha h4 {
   font-family: 'Playfair Display', serif;
   font-size: 1rem;
   font-weight: 700;
@@ -343,19 +343,19 @@
   padding-bottom: 0.4rem;
   border-bottom: 2px solid rgba(0, 200, 255, 0.2);
 }
-.book-modal-sinopse p {
+.modal-livro-sinopse p {
   font-size: 0.95rem;
   color: #9dd4f0;
   line-height: 1.75;
   min-height: 2rem;
   text-align: justify;
 }
-.book-modal-specs-grid {
+.modal-livro-ficha-grade {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 0.6rem;
 }
-.spec-item {
+.ficha-item {
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
@@ -364,14 +364,14 @@
   padding: 0.65rem 0.9rem;
   border-left: 3px solid rgba(0, 200, 255, 0.3);
 }
-.spec-label {
+.ficha-rotulo {
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: #5a9abf;
 }
-.spec-value {
+.ficha-valor {
   font-size: 0.9rem;
   font-weight: 500;
   color: #e8f4ff;
@@ -379,7 +379,7 @@
 }
 
 /* aviso rapido (toast) */
-.toast {
+.aviso {
   position: fixed;
   bottom: 2rem;
   left: 50%;
@@ -397,7 +397,7 @@
   white-space: nowrap;
   box-shadow: 0 12px 48px rgba(0, 200, 255, 0.18);
 }
-.toast.show {
+.aviso.visivel {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }

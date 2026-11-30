@@ -1,10 +1,10 @@
 
-.footer {
+.rodape {
   background: #020d1f;
   color: rgba(255, 255, 255, 0.7);
   padding: 3rem 2rem 0;
 }
-.footer-inner {
+.rodape-interno {
   max-width: 1400px;
   margin: 0 auto;
   display: grid;
@@ -12,39 +12,39 @@
   gap: 3rem;
   padding-bottom: 3rem;
 }
-.footer-brand .logo-text {
+.rodape-marca .logo-texto {
   color: #7de8ff;
   font-size: 2rem;
 }
-.footer-brand p {
+.rodape-marca p {
   margin-top: 0.75rem;
   font-size: 0.9rem;
   line-height: 1.6;
   max-width: 280px;
   color: rgba(157, 212, 240, 0.6);
 }
-.footer-links {
+.rodape-links {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
-.footer-links h4 {
+.rodape-links h4 {
   color: #e8f4ff;
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-bottom: 1rem;
 }
-.footer-links a {
+.rodape-links a {
   color: rgba(157, 212, 240, 0.6);
   text-decoration: none;
   font-size: 0.9rem;
   transition: color 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.footer-links a:hover {
+.rodape-links a:hover {
   color: #7de8ff;
 }
-.footer-bottom {
+.rodape-base {
   border-top: 1px solid rgba(0, 200, 255, 0.1);
   text-align: center;
   padding: 1.25rem;
@@ -53,7 +53,7 @@
   max-width: 1400px;
   margin: 0 auto;
 }
-.logo-footer {
+.logo-rodape {
   width: 90px;
   height: 90px;
   object-fit: contain;
@@ -62,7 +62,7 @@
 }
 
 @media (max-width: 768px) {
-  .footer-inner {
+  .rodape-interno {
     grid-template-columns: 1fr;
     gap: 2rem;
   }

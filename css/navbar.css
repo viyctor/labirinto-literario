@@ -1,12 +1,12 @@
 
-.navbar {
+.barra-navegacao {
   position: sticky;
   top: 0;
   z-index: 100;
   background: #020d1f;
   box-shadow: 0 2px 16px rgba(0, 200, 255, 0.15);
 }
-.nav-inner {
+.nav-interno {
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 2rem;
@@ -22,7 +22,7 @@
   text-decoration: none;
   flex-shrink: 0;
 }
-.logo-text {
+.logo-texto {
   font-family: 'Playfair Display', serif;
   font-size: 1.75rem;
   font-weight: 900;
@@ -30,7 +30,7 @@
   letter-spacing: -0.02em;
   text-shadow: 0 0 20px rgba(0, 200, 255, 0.4);
 }
-.nav-search {
+.nav-busca {
   flex: 1;
   display: flex;
   align-items: center;
@@ -40,11 +40,11 @@
   overflow: hidden;
   transition: border-color 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.nav-search:focus-within {
+.nav-busca:focus-within {
   border-color: #7de8ff;
   background: rgba(0, 200, 255, 0.08);
 }
-.nav-search input {
+.nav-busca input {
   flex: 1;
   padding: 0.6rem 1.2rem;
   background: transparent;
@@ -54,10 +54,10 @@
   font-family: 'DM Sans', sans-serif;
   font-size: 0.95rem;
 }
-.nav-search input::placeholder {
+.nav-busca input::placeholder {
   color: rgba(255, 255, 255, 0.5);
 }
-.nav-search button {
+.nav-busca button {
   background: transparent;
   border: none;
   padding: 0.6rem 1rem;
@@ -66,7 +66,7 @@
   color: #7de8ff;
   transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.nav-search button:hover {
+.nav-busca button:hover {
   transform: scale(1.15);
 }
 .nav-links {
@@ -75,11 +75,11 @@
   gap: 0.75rem;
   flex-shrink: 0;
 }
-.nav-user {
+.nav-usuario {
   color: #b8f0ff;
   font-size: 0.9rem;
 }
-.btn-nav {
+.botao-nav {
   text-decoration: none;
   padding: 0.5rem 1.1rem;
   border-radius: 100px;
@@ -89,20 +89,20 @@
   border: 1.5px solid rgba(0, 200, 255, 0.25);
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.btn-nav:hover {
+.botao-nav:hover {
   background: rgba(0, 200, 255, 0.1);
   color: #e8f4ff;
 }
-.btn-nav.btn-primary {
+.botao-nav.botao-primario {
   background: #7de8ff;
   color: #020d1f;
   border-color: #7de8ff;
   font-weight: 600;
 }
-.btn-nav.btn-primary:hover {
+.botao-nav.botao-primario:hover {
   background: #5dd4f0;
 }
-.cart-btn {
+.botao-carrinho {
   text-decoration: none;
   color: #00c8ff;
   font-size: 1.05rem;
@@ -117,16 +117,16 @@
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
 }
-.cart-btn:hover {
+.botao-carrinho:hover {
   background: rgba(0, 200, 255, 0.20);
 }
 
 @media (max-width: 768px) {
-  .nav-inner {
+  .nav-interno {
     gap: 0.75rem;
     padding: 0 1rem;
   }
-  .nav-links .btn-nav:not(.btn-primary) {
+  .nav-links .botao-nav:not(.botao-primario) {
     display: none;
   }
 }

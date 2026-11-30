@@ -18,174 +18,174 @@ session_start();
     <link rel="stylesheet" href="css/rodape.css">
 </head>
 <body>
-<nav class="navbar">
-  <div class="nav-inner">
+<nav class="barra-navegacao">
+  <div class="nav-interno">
     <a href="index.php" class="logo">
-      <img src="img/icons/1.png" alt="Logo" class="logo-img">
+      <img src="img/icons/1.png" alt="Logo" class="logo-imagem">
     </a>
-    <div class="nav-search">
+    <div class="nav-busca">
       <input type="text" id="searchInput" placeholder="Buscar livro, autor ou categoria..." />
-      <button onclick="buscarLivros()"><img src="img/icons/3.png" alt="Buscar" class="icon-sm"></button>
+      <button onclick="buscarLivros()"><img src="img/icons/3.png" alt="Buscar" class="icone-p"></button>
     </div>
     <div class="nav-links">
       <?php if(isset($_SESSION['usuario'])): ?>
-        <a href="perfil.php" class="nav-profile-link" title="Meu perfil">
+        <a href="perfil.php" class="nav-perfil-link" title="Meu perfil">
           <?php if(!empty($_SESSION['foto']) && file_exists($_SESSION['foto'])): ?>
             <img src="<?php echo htmlspecialchars($_SESSION['foto']); ?>" alt="Foto de perfil" class="nav-avatar">
           <?php else: ?>
-            <span class="nav-avatar nav-avatar-placeholder"><?php echo htmlspecialchars(mb_substr($_SESSION['usuario_nome'] ?? $_SESSION['usuario'], 0, 1)); ?></span>
+            <span class="nav-avatar nav-avatar-reserva"><?php echo htmlspecialchars(mb_substr($_SESSION['usuario_nome'] ?? $_SESSION['usuario'], 0, 1)); ?></span>
           <?php endif; ?>
         </a>
-        <a href="perfil.php" class="nav-user nav-profile-name">Olá, <?php echo htmlspecialchars($_SESSION['usuario_nome'] ?? $_SESSION['usuario']); ?></a>
-        <a href="sair.php" class="btn-nav"><img src="img/icons/6.png" alt="Sair" class="icon-sm"> Sair</a>
+        <a href="perfil.php" class="nav-usuario nav-perfil-nome">Olá, <?php echo htmlspecialchars($_SESSION['usuario_nome'] ?? $_SESSION['usuario']); ?></a>
+        <a href="sair.php" class="botao-nav"><img src="img/icons/6.png" alt="Sair" class="icone-p"> Sair</a>
       <?php else: ?>
-        <a href="login.php" class="btn-nav"><img src="img/icons/4.png" alt="Entrar" class="icon-sm"> Entrar</a>
-        <a href="cadastro-dados.php" class="btn-nav btn-primary"><img src="img/icons/5.png" alt="Cadastrar" class="icon-sm"> Cadastrar</a>
+        <a href="login.php" class="botao-nav"><img src="img/icons/4.png" alt="Entrar" class="icone-p"> Entrar</a>
+        <a href="cadastro-dados.php" class="botao-nav botao-primario"><img src="img/icons/5.png" alt="Cadastrar" class="icone-p"> Cadastrar</a>
       <?php endif; ?>
-      <a href="#" class="cart-btn" id="cartBtn"><img src="img/icons/2.png" alt="Carrinho" class="icon-sm"> <span id="cartCount">0</span></a>
+      <a href="#" class="botao-carrinho" id="cartBtn"><img src="img/icons/2.png" alt="Carrinho" class="icone-p"> <span id="cartCount">0</span></a>
     </div>
   </div>
 </nav>
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="stars-layer" id="starsLayer"></div>
-  <div class="hero-content">
-    <div class="hero-badge"><img src="img/icons/7.png" alt="Pré-venda" class="icon-sm"> PRÉ-VENDA DISPONÍVEL</div>
-    <h1 class="hero-title">
+<section class="banner">
+  <div class="banner-fundo"></div>
+  <div class="estrelas-camada" id="starsLayer"></div>
+  <div class="banner-conteudo">
+    <div class="banner-selo"><img src="img/icons/7.png" alt="Pré-venda" class="icone-p"> PRÉ-VENDA DISPONÍVEL</div>
+    <h1 class="banner-titulo">
       Uma duologia está prestes a começar.<br>
       <em>Um Cardo-Azul</em>
     </h1>
-    <p class="hero-subtitle">Pré-venda disponível agora - primeiro romance de Helaine Araújo. Reserve o seu e receba no dia do lançamento.</p>
-    <div class="hero-promo-badge">
-      <img src="img/icons/7.png" alt="Promo" class="icon-xs"> Compre o Físico na pré-venda e ganhe o Kindle <strong>de graça!</strong>
+    <p class="banner-subtitulo">Pré-venda disponível agora - primeiro romance de Helaine Araújo. Reserve o seu e receba no dia do lançamento.</p>
+    <div class="banner-selo-promo">
+      <img src="img/icons/7.png" alt="Promo" class="icone-pp"> Compre o Físico na pré-venda e ganhe o Kindle <strong>de graça!</strong>
     </div>
-    <div class="hero-buy-options">
-      <div class="buy-option">
-        <button class="btn-hero-primary" onclick="aoClicarComprarAgoraComDados('Um Cardo-Azul (Físico)','Helaine Araújo','R$ 120,00','Romance Fantasia')">
+    <div class="banner-opcoes-compra">
+      <div class="opcao-compra">
+        <button class="botao-banner-primario" onclick="aoClicarComprarAgoraComDados('Um Cardo-Azul (Físico)','Helaine Araújo','R$ 120,00','Romance Fantasia')">
           Reservar - R$ 120,00
         </button>
       </div>
     </div>
-    <div class="hero-actions" style="margin-top:1rem">
-      <button class="btn-hero-secondary" onclick="rolarPara('catalogo')">Ver Catálogo</button>
+    <div class="banner-acoes" style="margin-top:1rem">
+      <button class="botao-banner-secundario" onclick="rolarPara('catalogo')">Ver Catálogo</button>
     </div>
-    <div class="hero-meta">
-      <span><img src="img/icons/10.png" alt="Lançamento" class="icon-xs"> Lançamento em breve</span>
-      <span><img src="img/icons/8.png" alt="Entrega" class="icon-xs"> Entrega no dia do lançamento</span>
-      <span><img src="img/icons/9.png" alt="Seguro" class="icon-xs"> Compra segura</span>
+    <div class="banner-meta">
+      <span><img src="img/icons/10.png" alt="Lançamento" class="icone-pp"> Lançamento em breve</span>
+      <span><img src="img/icons/8.png" alt="Entrega" class="icone-pp"> Entrega no dia do lançamento</span>
+      <span><img src="img/icons/9.png" alt="Seguro" class="icone-pp"> Compra segura</span>
     </div>
   </div>
-  <div class="hero-visual">
-    <div class="hero-books-display">
-      <div class="hero-book-item hero-book-main" onclick="abrirModalCardoAzul()" style="cursor:pointer;">
+  <div class="banner-visual">
+    <div class="banner-livros-vitrine">
+      <div class="banner-livro-item banner-livro-principal" onclick="abrirModalCardoAzul()" style="cursor:pointer;">
         <img src="img/cardo-azul-fisico.jpg" alt="Um Cardo-Azul - Capa Física">
       </div>
-      <div class="hero-book-plus">
-        <img src="img/icons/14.png" alt="+" class="icon-plus-promo">
+      <div class="banner-livro-mais">
+        <img src="img/icons/14.png" alt="+" class="icone-mais-promo">
       </div>
-      <div class="hero-book-item hero-book-kindle">
+      <div class="banner-livro-item banner-livro-kindle">
         <img src="img/cardo-azul-kindle.png" alt="Um Cardo-Azul - Kindle">
       </div>
     </div>
   </div>
 </section>
-<section class="categories-bar" id="catalogo">
+<section class="barra-categorias" id="catalogo">
   <div class="container">
-    <h2 class="section-title">Categorias</h2>
-    <div class="cat-pills">
-      <button class="cat-pill active" onclick="filtrarCategoria('all')">Todos</button>
-      <button class="cat-pill" onclick="filtrarCategoria('Romance')">Romance</button>
-      <button class="cat-pill" onclick="filtrarCategoria('Romance Fantasia')">Romance Fantasia</button>
-      <button class="cat-pill" onclick="filtrarCategoria('Contos')">Contos</button>
-      <button class="cat-pill" onclick="filtrarCategoria('Ficção Cristã')">Ficção Cristã</button>
-      <button class="cat-pill" onclick="filtrarCategoria('Ficção Científica')">Ficção Científica</button>
-      <button class="cat-pill" onclick="filtrarCategoria('Suspense')">Suspense</button>
-      <button class="cat-pill" onclick="filtrarCategoria('Fantasia Medieval')">Fantasia Medieval</button>
-      <button class="cat-pill" onclick="filtrarCategoria('Fantasia Urbana')">Fantasia Urbana</button>
-      <button class="cat-pill" onclick="filtrarCategoria('Clássicos')">Clássicos</button>
-      <button class="cat-pill" onclick="filtrarCategoria('Horror')">Horror</button>
-      <button class="cat-pill" onclick="filtrarCategoria('Distopia')">Distopia</button>
-      <button class="cat-pill" onclick="filtrarCategoria('Novela')">Novela</button>
+    <h2 class="titulo-secao">Categorias</h2>
+    <div class="categoria-botoes">
+      <button class="categoria-botao ativo" onclick="filtrarCategoria('all')">Todos</button>
+      <button class="categoria-botao" onclick="filtrarCategoria('Romance')">Romance</button>
+      <button class="categoria-botao" onclick="filtrarCategoria('Romance Fantasia')">Romance Fantasia</button>
+      <button class="categoria-botao" onclick="filtrarCategoria('Contos')">Contos</button>
+      <button class="categoria-botao" onclick="filtrarCategoria('Ficção Cristã')">Ficção Cristã</button>
+      <button class="categoria-botao" onclick="filtrarCategoria('Ficção Científica')">Ficção Científica</button>
+      <button class="categoria-botao" onclick="filtrarCategoria('Suspense')">Suspense</button>
+      <button class="categoria-botao" onclick="filtrarCategoria('Fantasia Medieval')">Fantasia Medieval</button>
+      <button class="categoria-botao" onclick="filtrarCategoria('Fantasia Urbana')">Fantasia Urbana</button>
+      <button class="categoria-botao" onclick="filtrarCategoria('Clássicos')">Clássicos</button>
+      <button class="categoria-botao" onclick="filtrarCategoria('Horror')">Horror</button>
+      <button class="categoria-botao" onclick="filtrarCategoria('Distopia')">Distopia</button>
+      <button class="categoria-botao" onclick="filtrarCategoria('Novela')">Novela</button>
     </div>
   </div>
 </section>
-<section class="products-section">
+<section class="produtos-secao">
   <div class="container">
-    <div class="products-header">
+    <div class="produtos-cabecalho">
       <h2 id="catalogTitle">Todo o Catálogo</h2>
       <p id="catalogCount"></p>
     </div>
-    <div class="products-grid" id="productsGrid"></div>
+    <div class="produtos-grade" id="productsGrid"></div>
   </div>
 </section>
-<div class="modal-overlay" id="cartModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3><img src="img/icons/2.png" alt="Carrinho" class="icon-sm"> Seu Carrinho</h3>
-      <button onclick="fecharCarrinho()"><img src="img/icons/16.png" alt="Fechar" class="icon-sm"></button>
+<div class="modal-fundo" id="cartModal">
+  <div class="modal-caixa">
+    <div class="modal-cabecalho">
+      <h3><img src="img/icons/2.png" alt="Carrinho" class="icone-p"> Seu Carrinho</h3>
+      <button onclick="fecharCarrinho()"><img src="img/icons/16.png" alt="Fechar" class="icone-p"></button>
     </div>
-    <div class="modal-body" id="cartItems"></div>
-    <div class="modal-footer">
-      <div class="cart-total">Total: <strong id="cartTotal">R$ 0,00</strong></div>
-      <button class="btn-checkout" onclick="finalizarCompra()">Finalizar Compra</button>
+    <div class="modal-corpo" id="cartItems"></div>
+    <div class="modal-rodape">
+      <div class="carrinho-total">Total: <strong id="cartTotal">R$ 0,00</strong></div>
+      <button class="botao-finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
     </div>
   </div>
 </div>
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <img src="img/icons/1.png" alt="Labirinto Literário" class="logo-footer">
+<footer class="rodape">
+  <div class="rodape-interno">
+    <div class="rodape-marca">
+      <img src="img/icons/1.png" alt="Labirinto Literário" class="logo-rodape">
       <p>A sua livraria online com as melhores histórias do mundo.</p>
     </div>
-    <div class="footer-links">
+    <div class="rodape-links">
       <h4>Navegação</h4>
       <a href="index.php">Início</a>
       <a href="login.php">Entrar</a>
       <a href="cadastro-dados.php">Cadastrar</a>
     </div>
-    <div class="footer-links">
+    <div class="rodape-links">
       <h4>Atendimento</h4>
       <a href="#">Política de trocas</a>
       <a href="#">Frete e entrega</a>
       <a href="#">Contato</a>
     </div>
   </div>
-  <div class="footer-bottom">
+  <div class="rodape-base">
     <p>© 2026 Labirinto Literário. Todos os direitos reservados.</p>
   </div>
 </footer>
-<div class="book-modal-overlay" id="bookModal">
-  <div class="book-modal-box" id="bookModalBox">
-    <button class="book-modal-close" onclick="fecharModalLivro()"><img src="img/icons/16.png" alt="Fechar" class="icon-sm"></button>
-    <div class="book-modal-top">
-      <div class="book-modal-cover" id="modalCover"></div>
-      <div class="book-modal-info">
-        <span class="book-modal-cat" id="modalCat"></span>
-        <h2 class="book-modal-titulo" id="modalTitulo"></h2>
-        <p class="book-modal-autor" id="modalAutor"></p>
-        <div class="book-modal-preco" id="modalPreco"></div>
-        <div class="book-modal-actions">
-          <button class="btn-modal-comprar" id="modalBtnComprar">Comprar Agora</button>
-          <button class="btn-modal-carrinho" id="modalBtnCarrinho">+ Carrinho</button>
+<div class="modal-livro-fundo" id="bookModal">
+  <div class="modal-livro-caixa" id="bookModalBox">
+    <button class="modal-livro-fechar" onclick="fecharModalLivro()"><img src="img/icons/16.png" alt="Fechar" class="icone-p"></button>
+    <div class="modal-livro-topo">
+      <div class="modal-livro-capa" id="modalCover"></div>
+      <div class="modal-livro-info">
+        <span class="modal-livro-categoria" id="modalCat"></span>
+        <h2 class="modal-livro-titulo" id="modalTitulo"></h2>
+        <p class="modal-livro-autor" id="modalAutor"></p>
+        <div class="modal-livro-preco" id="modalPreco"></div>
+        <div class="modal-livro-acoes">
+          <button class="botao-modal-comprar" id="modalBtnComprar">Comprar Agora</button>
+          <button class="botao-modal-carrinho" id="modalBtnCarrinho">+ Carrinho</button>
         </div>
       </div>
     </div>
-    <div class="book-modal-body">
-      <div class="book-modal-sinopse">
+    <div class="modal-livro-corpo">
+      <div class="modal-livro-sinopse">
         <h4>Sinopse</h4>
         <p id="modalSinopse"></p>
       </div>
-      <div class="book-modal-specs">
+      <div class="modal-livro-ficha">
         <h4>Informações do Produto</h4>
-        <div class="book-modal-specs-grid">
-          <div class="spec-item"><span class="spec-label">Editora</span><span class="spec-value" id="specEditora"></span></div>
-          <div class="spec-item"><span class="spec-label">Autor</span><span class="spec-value" id="specAutor"></span></div>
-          <div class="spec-item"><span class="spec-label">Data de Publicação</span><span class="spec-value" id="specPublicacao"></span></div>
-          <div class="spec-item"><span class="spec-label">Edição</span><span class="spec-value" id="specEdicao"></span></div>
-          <div class="spec-item"><span class="spec-label">Idioma</span><span class="spec-value" id="specIdioma"></span></div>
-          <div class="spec-item"><span class="spec-label">Número de Páginas</span><span class="spec-value" id="specPaginas"></span></div>
-          <div class="spec-item"><span class="spec-label">Peso</span><span class="spec-value" id="specPeso"></span></div>
-          <div class="spec-item"><span class="spec-label">Idade de Leitura</span><span class="spec-value" id="specIdade"></span></div>
+        <div class="modal-livro-ficha-grade">
+          <div class="ficha-item"><span class="ficha-rotulo">Editora</span><span class="ficha-valor" id="specEditora"></span></div>
+          <div class="ficha-item"><span class="ficha-rotulo">Autor</span><span class="ficha-valor" id="specAutor"></span></div>
+          <div class="ficha-item"><span class="ficha-rotulo">Data de Publicação</span><span class="ficha-valor" id="specPublicacao"></span></div>
+          <div class="ficha-item"><span class="ficha-rotulo">Edição</span><span class="ficha-valor" id="specEdicao"></span></div>
+          <div class="ficha-item"><span class="ficha-rotulo">Idioma</span><span class="ficha-valor" id="specIdioma"></span></div>
+          <div class="ficha-item"><span class="ficha-rotulo">Número de Páginas</span><span class="ficha-valor" id="specPaginas"></span></div>
+          <div class="ficha-item"><span class="ficha-rotulo">Peso</span><span class="ficha-valor" id="specPeso"></span></div>
+          <div class="ficha-item"><span class="ficha-rotulo">Idade de Leitura</span><span class="ficha-valor" id="specIdade"></span></div>
         </div>
       </div>
     </div>
@@ -197,7 +197,7 @@ session_start();
   if(!layer) return;
   for(let i=0;i<120;i++){
     const s = document.createElement('div');
-    s.className = 'star';
+    s.className = 'estrela';
     s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;width:${Math.random()*2+1}px;height:${Math.random()*2+1}px;animation-delay:${Math.random()*4}s;animation-duration:${Math.random()*3+2}s`;
     layer.appendChild(s);
   }

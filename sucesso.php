@@ -29,25 +29,25 @@ if (isset($_GET['num'])) {
   <link rel="stylesheet" href="css/geral.css">
     <link rel="stylesheet" href="css/autenticacao.css">
   <style>
-    .success-wrap { text-align:center; padding: 4rem 2rem; }
-    .success-icon { font-size: 5rem; animation: pop 0.5s ease-out both; }
+    .sucesso-conteudo { text-align:center; padding: 4rem 2rem; }
+    .icone-sucesso { font-size: 5rem; animation: pop 0.5s ease-out both; }
     @keyframes pop { 0%{transform:scale(0)} 80%{transform:scale(1.15)} 100%{transform:scale(1)} }
-    .success-wrap h1 { font-family:'Playfair Display',serif; font-size:2rem; margin:1rem 0 0.5rem; color:#00c8ff; }
-    .success-wrap p { color:#5a9abf; font-size:1rem; line-height:1.6; }
-    .order-num { background:#00c8ff; color:#7de8ff; padding:0.5rem 1.5rem; border-radius:100px; display:inline-block; margin:1rem 0; font-weight:700; font-size:1.1rem; letter-spacing:0.05em; }
+    .sucesso-conteudo h1 { font-family:'Playfair Display',serif; font-size:2rem; margin:1rem 0 0.5rem; color:#00c8ff; }
+    .sucesso-conteudo p { color:#5a9abf; font-size:1rem; line-height:1.6; }
+    .numero-pedido { background:#00c8ff; color:#7de8ff; padding:0.5rem 1.5rem; border-radius:100px; display:inline-block; margin:1rem 0; font-weight:700; font-size:1.1rem; letter-spacing:0.05em; }
   </style>
 </head>
-<body class="auth-page" style="background:#030f22">
-  <div class="auth-box" style="max-width:480px;text-align:center">
-    <div class="success-wrap">
-      <div class="success-icon"><img src="img/icons/21.png" alt="Sucesso" class="icon-xl"></div>
+<body class="autenticacao-pagina" style="background:#030f22">
+  <div class="autenticacao-caixa" style="max-width:480px;text-align:center">
+    <div class="sucesso-conteudo">
+      <div class="icone-sucesso"><img src="img/icons/21.png" alt="Sucesso" class="icone-gg"></div>
       <h1>Compra Confirmada!</h1>
       <p>Obrigado pela sua compra na <strong>Labirinto Literário</strong>, <?php if (isset($_SESSION['usuario_nome'])) { echo htmlspecialchars($_SESSION['usuario_nome']); } else { echo htmlspecialchars($_SESSION['usuario']); } ?>!</p>
-      <div class="order-num">Pedido <?php echo $numero ?></div>
+      <div class="numero-pedido">Pedido <?php echo $numero ?></div>
       <?php if ($aviso_email !== ''): ?>
       <p style="margin-top:0.5rem"><?php echo $aviso_email ?></p>
       <?php endif; ?>
-      <a href="index.php" class="btn-submit" style="display:inline-block;margin-top:1.5rem;text-decoration:none;padding:0.9rem 2rem;border-radius:100px">
+      <a href="index.php" class="botao-enviar" style="display:inline-block;margin-top:1.5rem;text-decoration:none;padding:0.9rem 2rem;border-radius:100px">
         Continuar Comprando
       </a>
     </div>
