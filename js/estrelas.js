@@ -1,4 +1,4 @@
-// Cria estrelas piscando no  
+// Cria estrelas piscando no fundo 
 function criarEstrelas(idCamada, quantidade) {
   const camada = document.getElementById(idCamada);
   if (!camada) return;
