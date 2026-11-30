@@ -1,4 +1,4 @@
-// Cria estrelas piscando no fundo da area das informações do usuário.
+// Cria estrelas piscando no fundo da area das informações do usuário (perfil).
 function criarEstrelas(idCamada, quantidade) {
   const camada = document.getElementById(idCamada);
   if (!camada) return;
