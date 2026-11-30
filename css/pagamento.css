@@ -121,3 +121,9 @@
 }
 
 /* Viyctor & Yasmim
+
+/* conteudo acima das estrelas do fundo */
+.confirmacao-conteudo {
+  position: relative;
+  z-index: 1;
+}

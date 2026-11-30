@@ -19,6 +19,7 @@ if (isset($_SESSION['login_erro'])) {
     <link rel="stylesheet" href="css/autenticacao.css">
 </head>
 <body class="autenticacao-pagina">
+  <div class="estrelas-camada estrelas-fundo" id="starsLayer"></div>
   <div class="autenticacao-caixa">
     <div class="autenticacao-logo">
       <a href="index.php" style="text-decoration:none"><img src="img/icons/1.png" alt="Labirinto Literário" class="autenticacao-logo-imagem"></a>
@@ -59,5 +60,7 @@ if (isset($_SESSION['login_erro'])) {
       }
     });
   </script>
+  <script src="js/estrelas.js"></script>
+  <script>criarEstrelas('starsLayer', 100);</script>
 </body>
 </html>

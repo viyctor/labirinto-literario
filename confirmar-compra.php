@@ -16,6 +16,7 @@ if (!isset($_SESSION['usuario'])) { header('Location: login.php'); exit; }
   <link rel="stylesheet" href="css/rodape.css">
 </head>
 <body class="autenticacao-pagina" style="background:#030f22;min-height:100vh;justify-content:flex-start;padding-top:2rem">
+  <div class="estrelas-camada estrelas-fundo" id="starsLayer"></div>
   <nav class="barra-navegacao" style="position:fixed;top:0;left:0;right:0">
     <div class="nav-interno">
       <a href="index.php" class="logo"><img src="img/icons/1.png" alt="Logo" class="logo-imagem"><span class="logo-texto">Labirinto Literário</span></a>
@@ -26,7 +27,7 @@ if (!isset($_SESSION['usuario'])) { header('Location: login.php'); exit; }
       </div>
     </div>
   </nav>
-  <div style="max-width:680px;width:100%;margin:90px auto 3rem;padding:0 1.5rem">
+  <div class="confirmacao-conteudo" style="max-width:680px;width:100%;margin:90px auto 3rem;padding:0 1.5rem">
     <div class="card-confirmacao">
       <h3><img src="img/icons/2.png" alt="Carrinho" class="icone-p"> Resumo do Pedido</h3>
       <div id="confirmItems" class="itens-confirmacao">
@@ -108,5 +109,7 @@ if (!isset($_SESSION['usuario'])) { header('Location: login.php'); exit; }
       document.getElementById('pagamentoOculto').value = pag;
     });
   </script>
+  <script src="js/estrelas.js"></script>
+  <script>criarEstrelas('starsLayer', 100);</script>
 </body>
 </html>
