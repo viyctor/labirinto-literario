@@ -120,10 +120,10 @@
   font-size: 1.2rem;
 }
 
-/* Viyctor & Yasmim
-
-/* conteudo acima das estrelas do fundo */
+/*estrelas do fundo */
 .confirmacao-conteudo {
   position: relative;
   z-index: 1;
 }
+
+/* Viyctor & Yasmim
