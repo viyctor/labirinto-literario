@@ -50,6 +50,7 @@ if (isset($_GET['num'])) {
       <a href="index.php" class="botao-enviar" style="display:inline-block;margin-top:1.5rem;text-decoration:none;padding:0.9rem 2rem;border-radius:100px">
         Continuar Comprando
       </a>
+      <p style="margin-top:1.2rem"><a href="historico.php" style="color:#7de8ff">Ver minhas compras</a></p>
     </div>
   </div>
   <script>sessionStorage.removeItem('carrinho_labirinto');</script>

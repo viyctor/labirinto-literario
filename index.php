@@ -37,6 +37,7 @@ session_start();
           <?php endif; ?>
         </a>
         <a href="perfil.php" class="nav-usuario nav-perfil-nome">Olá, <?php echo htmlspecialchars($_SESSION['usuario_nome'] ?? $_SESSION['usuario']); ?></a>
+        <a href="historico.php" class="botao-nav">Minhas compras</a>
         <a href="sair.php" class="botao-nav"><img src="img/icons/6.png" alt="Sair" class="icone-p"> Sair</a>
       <?php else: ?>
         <a href="login.php" class="botao-nav"><img src="img/icons/4.png" alt="Entrar" class="icone-p"> Entrar</a>

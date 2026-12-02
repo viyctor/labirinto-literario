@@ -53,8 +53,10 @@ O site possui algumas funções que podem ser utilizadas por qualquer visitante 
 - Entrar e sair da conta.
 - Finalizar uma compra escolhendo entre cartão de crédito, Pix ou boleto bancário.
 - Visualizar a confirmação da compra e o número do pedido.
-- Receber um e-mail de boas-vindas após o cadastro e outro com os detalhes de cada compra.
+- Receber e-mails de boas-vindas após o cadastro, com os detalhes de cada compra e um aviso quando a senha for alterada.
 - Alterar informações pessoais, endereço, e-mail e foto na página "Meu perfil".
+- Alterar a senha da conta, informando a senha atual. Depois da troca, o sistema envia um e-mail de aviso.
+- Consultar o histórico de compras, com todos os pedidos já feitos, os livros de cada um, o valor e a forma de pagamento.
 - Excluir a própria conta, junto com os dados e o histórico de compras.
 
 **Observação:** As formas de pagamento são apenas simuladas. Nenhum valor é cobrado de verdade.
@@ -133,6 +135,22 @@ Caso queira excluir a conta, ele pode fazer isso na própria página. O sistema 
 
 A exclusão é feita dentro de uma transação, removendo os dados pessoais, as informações de acesso, as vendas, os itens das vendas e a foto de perfil.
 
+### 3.7. Alterar senha
+
+Na página `alterar-senha.php`, o usuário informa a senha atual, a nova senha e repete a nova senha. O pedido é processado pelo arquivo `processa-senha.php`.
+
+Antes de trocar, o sistema confere o token de segurança (CSRF) e verifica se a senha atual está correta com `password_verify()`. A nova senha precisa ter pelo menos 6 caracteres (a mesma regra do cadastro), ser igual à confirmação e ser diferente da atual.
+
+Se tudo estiver certo, a nova senha é salva com `password_hash()`, o código da sessão é renovado e o sistema envia um e-mail de aviso para o endereço cadastrado no perfil. O e-mail informa a data e a hora da alteração e orienta quem não reconhece a troca a responder para a loja. A senha nunca é enviada por e-mail.
+
+Se o usuário não tiver e-mail cadastrado, ou se o envio falhar, a senha continua alterada e uma mensagem avisa o que aconteceu.
+
+### 3.8. Histórico de compras
+
+A página `historico.php` mostra todos os pedidos do usuário que está logado, do mais recente para o mais antigo. Cada pedido exibe o número, a data e a hora, os livros comprados com quantidade e preço, a forma de pagamento e o total. No topo aparecem a quantidade de pedidos e o total gasto.
+
+A consulta usa o login da sessão, então cada usuário vê somente as próprias compras. Se ainda não houver nenhuma, a página mostra uma mensagem com o link para a vitrine. Os links para o histórico ficam no perfil, na vitrine e na página de compra confirmada.
+
 ---
 
 ## 4. TECNOLOGIAS UTILIZADAS
@@ -159,6 +177,8 @@ Labirinto Literario/
 ├── cadastro-dados.php       (cadastro - primeira etapa)
 ├── cadastro-acesso.php      (cadastro - segunda etapa)
 ├── perfil.php               (edição do perfil)
+├── alterar-senha.php        (formulário para alterar a senha)
+├── historico.php            (histórico de compras do usuário)
 ├── confirmar-compra.php     (confirmação da compra)
 ├── sucesso.php              (compra finalizada)
 ├── erro.php                 (página de erro)
@@ -169,6 +189,7 @@ Labirinto Literario/
 ├── salvar-acesso.php        (valida login e senha e salva o cadastro)
 ├── processa-entrar.php      (processa o login)
 ├── processa-perfil.php      (atualiza os dados do perfil)
+├── processa-senha.php       (altera a senha e envia o aviso por e-mail)
 ├── excluir-conta.php        (exclui a conta do usuário)
 ├── salvar-venda.php         (registra a compra e seus itens)
 │
@@ -232,7 +253,7 @@ Pronto! O site já poderá ser utilizado localmente.
 
 ## 8. CONFIGURAÇÃO DO ENVIO DE E-MAIL
 
-O projeto utiliza o SMTP do Gmail para enviar os e-mails de boas-vindas e de confirmação das compras.
+O projeto utiliza o SMTP do Gmail para enviar os e-mails de boas-vindas, de confirmação das compras e de aviso de alteração de senha.
 
 Por segurança, a senha do e-mail não fica dentro da pasta do projeto. Para configurar o envio, siga os passos:
 
@@ -293,8 +314,10 @@ Entre elas estão:
 - O preço dos livros é consultado diretamente no banco de dados, evitando alterações feitas pelo navegador.
 - Os dados informados no cadastro, como CPF, e-mail e senha, são verificados também pelo PHP, e não apenas pelo JavaScript.
 - As fotos enviadas para o perfil passam por uma verificação do tipo real do arquivo e possuem limite de 2 MB.
-- A exclusão da conta utiliza um token CSRF para evitar solicitações feitas sem autorização.
-- O código da sessão é renovado quando o usuário realiza o login.
+- A exclusão da conta e a alteração de senha utilizam um token CSRF para evitar solicitações feitas sem autorização.
+- Para trocar a senha é preciso informar a senha atual, e o usuário recebe um e-mail de aviso depois da troca. A senha não é enviada no e-mail.
+- O histórico de compras consulta somente as vendas do login que está na sessão, e todos os dados exibidos passam por `htmlspecialchars()`.
+- O código da sessão é renovado quando o usuário realiza o login e quando altera a senha.
 - Os erros relacionados ao banco de dados não são exibidos diretamente para o usuário, ficando registrados apenas nos logs.
 - A senha utilizada para enviar os e-mails fica fora da pasta do projeto, em `C:\xampp\config\smtp.php`, evitando que seja publicada junto com os arquivos do site.
 

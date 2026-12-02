@@ -99,4 +99,21 @@ function emailPedido($email, $nome, $numero, $itens, $total, $pagamento) {
            . $linhasTexto . "\nTotal: " . moedaBR($total) . "\nForma de pagamento: $pagamento";
     return enviarEmail($email, $nome, 'Pedido ' . $numero . ' confirmado - Labirinto Literário', $html, $texto);
 }
+
+// E-mail de aviso, enviado quando a senha da conta é alterada. Não leva a senha, só o aviso.
+function emailSenhaAlterada($email, $nome) {
+    $n = htmlspecialchars($nome);
+    $data = date('d/m/Y');
+    $hora = date('H:i');
+    $html = '<div style="font-family:Arial,sans-serif;color:#0a1a2f">'
+          . '<h2>Sua senha foi alterada</h2>'
+          . '<p>Olá, ' . $n . '. A senha da sua conta no Labirinto Literário foi alterada em <strong>' . $data . '</strong> às <strong>' . $hora . '</strong>.</p>'
+          . '<p>Se foi você, não precisa fazer mais nada.</p>'
+          . '<p><strong>Não reconhece essa alteração?</strong> Responda este e-mail para falar com a loja o quanto antes.</p>'
+          . '</div>';
+    $texto = "Sua senha foi alterada\nOlá, $nome. A senha da sua conta no Labirinto Literário foi alterada em $data às $hora.\n"
+           . "Se foi você, não precisa fazer mais nada.\n"
+           . "Não reconhece essa alteração? Responda este e-mail para falar com a loja o quanto antes.";
+    return enviarEmail($email, $nome, 'Sua senha foi alterada - Labirinto Literário', $html, $texto);
+}
 ?>

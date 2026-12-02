@@ -43,7 +43,7 @@ unset($_SESSION['perfil_msg']);
   <div class="estrelas-camada estrelas-fundo" id="starsLayer"></div>
   <nav class="barra-navegacao">
     <div class="nav-interno"><a href="index.php" class="logo"><img src="img/icons/1.png" alt="Labirinto Literário" class="logo-imagem"></a>
-      <div class="perfil-nav-links"><a href="index.php" class="botao-nav">Voltar à vitrine</a><a href="sair.php" class="botao-nav">Sair</a></div>
+      <div class="perfil-nav-links"><a href="index.php" class="botao-nav">Voltar à vitrine</a><a href="historico.php" class="botao-nav">Minhas compras</a><a href="sair.php" class="botao-nav">Sair</a></div>
     </div>
   </nav>
   <main class="perfil-conteudo">
@@ -52,6 +52,7 @@ unset($_SESSION['perfil_msg']);
         <h1>Meu perfil</h1>
         <p>Gerencie seus dados e preferências.</p>
       </div>
+      <div class="perfil-atalhos"><a href="historico.php" class="perfil-atalho">Histórico de compras</a><a href="alterar-senha.php" class="perfil-atalho">Alterar senha</a></div>
       <?php if ($mensagem): ?><div class="perfil-mensagem"><?= htmlspecialchars($mensagem) ?></div><?php endif; ?>
       <form action="processa-perfil.php" method="POST" enctype="multipart/form-data">
         <div class="perfil-foto-secao">
@@ -112,6 +113,8 @@ unset($_SESSION['perfil_msg']);
           }
         });
       </script>
+    </section>
+  </main>
   <script src="js/estrelas.js"></script>
   <script>criarEstrelas('starsLayer', 100);</script>
 </body>

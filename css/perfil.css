@@ -338,3 +338,131 @@
     transform: translateY(0);
 }
 /* Viyctor & Yasmim
+
+/* atalhos no topo do perfil */
+.perfil-atalhos {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 1.6rem;
+}
+
+.perfil-atalho {
+  color: #b8e9fa;
+  text-decoration: none;
+  padding: 0.65rem 1.2rem;
+  border: 1px solid rgba(125, 232, 255, 0.3);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  transition:
+    background 0.2s,
+    border 0.2s,
+    color 0.2s;
+}
+
+.perfil-atalho:hover {
+  background: rgba(125, 232, 255, 0.1);
+  border-color: #7de8ff;
+  color: #7de8ff;
+}
+
+/* mensagem de erro (ex.: senha atual incorreta) */
+.perfil-mensagem-erro {
+  border-color: rgba(255, 130, 130, 0.45);
+  background: rgba(255, 80, 80, 0.08);
+  color: #ffc2c2;
+}
+
+/* histórico de compras */
+.historico-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.historico-pedido {
+  padding: 1.3rem 1.4rem;
+  border-radius: 18px;
+  background: rgba(0, 200, 255, 0.055);
+  border: 1px solid rgba(0, 200, 255, 0.16);
+}
+
+.historico-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(125, 232, 255, 0.16);
+}
+
+.historico-numero {
+  display: block;
+  font-weight: 700;
+  color: #eaf8ff;
+}
+
+.historico-data {
+  display: block;
+  color: #91b5ce;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.historico-total {
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+  color: #7de8ff;
+}
+
+.historico-itens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.historico-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  color: #dff2ff;
+}
+
+.historico-item small {
+  color: #779bb8;
+  margin-left: 0.3rem;
+}
+
+.historico-item-valor {
+  white-space: nowrap;
+  color: #b8e9fa;
+}
+
+.historico-pagamento {
+  margin: 0.9rem 0 0;
+  color: #779bb8;
+  font-size: 0.85rem;
+}
+
+.historico-vazio {
+  text-align: center;
+  padding: 1.5rem 0 0.5rem;
+  color: #91b5ce;
+}
+
+.historico-vazio .perfil-salvar {
+  display: inline-block;
+  margin-top: 0.6rem;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .historico-item {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}
