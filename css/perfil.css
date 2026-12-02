@@ -337,7 +337,6 @@
 .perfil-excluir-cancelar:active {
     transform: translateY(0);
 }
-/* Viyctor & Yasmim
 
 /* atalhos no topo do perfil */
 .perfil-atalhos {
@@ -466,3 +465,5 @@
     gap: 0.15rem;
   }
 }
+
+/* Viyctor & Yasmim
