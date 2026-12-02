@@ -5,7 +5,7 @@ if (!isset($_SESSION['usuario'])) {
   exit;
 }
 
-// Token que impede outro site de enviar este formulário em nome do usuário.
+// Impede outro site de enviar este formulário com nome do usuário.
 if (empty($_SESSION['csrf_senha'])) {
   $_SESSION['csrf_senha'] = bin2hex(random_bytes(32));
 }
@@ -66,5 +66,4 @@ unset($_SESSION['senha_msg']);
   <script src="js/estrelas.js"></script>
   <script>criarEstrelas('starsLayer', 100);</script>
 </body>
-
 </html>
